@@ -68,6 +68,7 @@ class MetadataService(rpc.MetadataServiceServicer):
         self._aborted = set()
         self._directories = {"/"}
         self._invalid_replicas = set()
+        self._drained_replicas = set()
         self._original_receipts = {}
         self._block_reservations = {}
         self._gc_confirmed = set()
@@ -599,7 +600,7 @@ class MetadataService(rpc.MetadataServiceServicer):
         except AllocationError as exc:
             context.abort(exc.code, str(exc))
 
-    _state_fields = ("_reserved", "_upload_reservations", "_block_ids", "_files", "_committed_receipts", "_upload_results", "_aborted", "_upload_started", "_directories", "_invalid_replicas", "_original_receipts", "_block_reservations", "_gc_confirmed", "_recovering_blocks")
+    _state_fields = ("_reserved", "_upload_reservations", "_block_ids", "_files", "_committed_receipts", "_upload_results", "_aborted", "_upload_started", "_directories", "_invalid_replicas", "_drained_replicas", "_original_receipts", "_block_reservations", "_gc_confirmed", "_recovering_blocks")
 
     def _snapshot(self):
         state = {}
@@ -883,7 +884,7 @@ class MetadataService(rpc.MetadataServiceServicer):
                     disks.add(replica.node.disk_id)
                 candidates = self._filter_eligible_nodes(self._registry.list_eligible_nodes(), excluded, record["manifest"].stored_size_bytes, self._reserved)
                 for node in sorted(candidates, key=lambda node: node.node_id):
-                    if node.machine_id not in machines and node.disk_id not in disks:
+                    if node.machine_id not in machines and node.disk_id not in disks and f"{block_id}:{node.node_id}" not in self._drained_replicas:
                         return pb.NodeAddress(node_id=node.node_id, machine_id=node.machine_id, disk_id=node.disk_id, grpc_target=node.grpc_target)
                 raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Sem destino elegível para recuperação")
             raise AllocationError(grpc.StatusCode.NOT_FOUND, "Bloco não encontrado")
@@ -898,7 +899,7 @@ class MetadataService(rpc.MetadataServiceServicer):
                             return
             raise AllocationError(grpc.StatusCode.NOT_FOUND, "Réplica não encontrada")
 
-    def register_recovered_replica(self, block_id, receipt):
+    def register_recovered_replica(self, block_id, receipt, replaced_node_id=None):
         with self._transaction("register_recovered_replica"):
             for stored in self._files.values():
                 metadata = pb.FileMetadata.FromString(stored)
@@ -910,6 +911,11 @@ class MetadataService(rpc.MetadataServiceServicer):
                         continue
                     if receipt.block_id != block_id or receipt.stored_size_bytes != chunk.stored_size_bytes or receipt.verified_storage_sha256 != chunk.storage_sha256:
                         raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Recibo recuperado difere do manifesto")
+                    if replaced_node_id is not None and (
+                        replaced_node_id not in confirmed[block_id] or receipt.node_id in confirmed[block_id]
+                        or self._registry.get_node_state(replaced_node_id) != pb.NODE_DRAINING
+                    ):
+                        raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Réplica a substituir não está em drenagem")
                     if receipt.node_id not in confirmed[block_id]:
                         try:
                             node = self._registry.get_node_capacity(receipt.node_id)
@@ -917,7 +923,8 @@ class MetadataService(rpc.MetadataServiceServicer):
                             raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Nó recuperado não registrado")
                         if node.state != pb.NODE_ALIVE:
                             raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Destino recuperado não está ALIVE")
-                        if len(self.list_healthy_sources(block_id)) >= metadata.desired_replica_count:
+                        sources = self.list_healthy_sources(block_id)
+                        if sum(node.node_id != replaced_node_id for node in sources) >= metadata.desired_replica_count:
                             raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Bloco já possui réplicas suficientes")
                         for address in placement.targets:
                             if address.node_id in confirmed[block_id] and (address.machine_id == node.machine_id or address.disk_id == node.disk_id):
@@ -927,6 +934,10 @@ class MetadataService(rpc.MetadataServiceServicer):
                     if allocation.upload_id not in self._original_receipts:
                         self._original_receipts[allocation.upload_id] = copy.deepcopy(confirmed)
                     confirmed[block_id][receipt.node_id] = receipt.SerializeToString()
+                    if replaced_node_id is not None:
+                        del confirmed[block_id][replaced_node_id]
+                        self._drained_replicas.add(f"{block_id}:{replaced_node_id}")
+                    self._gc_confirmed.discard(f"{block_id}:{receipt.node_id}")
                     self._invalid_replicas.discard(f"{block_id}:{receipt.node_id}")
                     pending = self._operations[manifest.operation_id]
                     self._operations[manifest.operation_id] = replace(pending, response=allocation.SerializeToString())
@@ -950,10 +961,10 @@ class MetadataService(rpc.MetadataServiceServicer):
                 manifest = pb.AllocateUploadRequest.FromString(pending.fingerprint)
                 allocation = pb.AllocateUploadResponse.FromString(pending.response)
                 for chunk, placement in zip(manifest.chunks, allocation.chunks):
-                    if chunk.block_id in protected:
-                        continue
                     for node in placement.targets:
                         key = f"{chunk.block_id}:{node.node_id}"
+                        if chunk.block_id in protected and key not in self._drained_replicas:
+                            continue
                         if key in self._gc_confirmed:
                             continue
                         candidates[key] = {"block_id": chunk.block_id, "node": node, "stored_size_bytes": chunk.stored_size_bytes, "version": allocation.version}
@@ -978,6 +989,7 @@ class MetadataService(rpc.MetadataServiceServicer):
                         self._reserved[node_id] -= size
                         if self._reserved[node_id] == 0:
                             del self._reserved[node_id]
+                    self._drained_replicas.discard(key)
                     self._gc_confirmed.add(key)
                     return
             raise AllocationError(grpc.StatusCode.FAILED_PRECONDITION, "Bloco ainda referenciado ou sem ordem de limpeza")

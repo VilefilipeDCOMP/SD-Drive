@@ -1,4 +1,10 @@
+from dataclasses import replace
+
+import pytest
+
 import dcomp_drive_pb2 as pb
+from common.ports import NodeSnapshot
+from metadata.service import AllocationError
 from test_commit import prepare_upload, commit_request
 from test_lifecycle import Context
 
@@ -87,10 +93,38 @@ def test_controller_can_report_recovery_job_state():
     assert service.resolve_download(pb.ResolveDownloadRequest(path=request.path)).file.replication_state == pb.REPLICATION_UNDER_REPLICATED
 
 def test_recovery_source_uses_current_address_after_node_restart():
-    from dataclasses import replace
     service, request, allocation, _ = prepare_upload()
     service.commit_upload(commit_request(request, allocation))
     node_id = allocation.chunks[0].targets[0].node_id
     registry = service._registry
     registry._nodes[node_id] = replace(registry._nodes[node_id], grpc_target="novo:50052")
     assert service.list_healthy_sources(request.chunks[0].block_id)[0].grpc_target == "novo:50052"
+
+def test_drain_apos_recibo_valido_troca_replica_e_libera_apenas_a_origem_para_gc():
+    service, request, allocation, _ = prepare_upload()
+    original = commit_request(request, allocation)
+    committed = service.commit_upload(original)
+    bloco = request.chunks[0]
+    origem = allocation.chunks[0].targets[0].node_id
+    registry = service._registry
+    registry._nodes[origem] = replace(registry._nodes[origem], state=pb.NODE_DRAINING)
+    registry._nodes["novo"] = NodeSnapshot("novo", "maquina-nova", "disco-novo", "novo:50052", pb.NODE_ALIVE, 10000, 0, 10000)
+    destino = service.select_destination(bloco.block_id, {origem})
+    assert destino.node_id == "novo"
+    assert len(service.list_healthy_sources(bloco.block_id)) == 3
+    assert service.gc_candidates() == []
+
+    recibo = pb.BlockReceipt(block_id=bloco.block_id, node_id=destino.node_id, stored_size_bytes=100)
+    with pytest.raises(AllocationError):
+        service.register_recovered_replica(bloco.block_id, recibo, origem)
+    assert service.gc_candidates() == []
+    assert origem in {no.node_id for no in service.list_healthy_sources(bloco.block_id)}
+
+    recibo.verified_storage_sha256 = bloco.storage_sha256
+    service.register_recovered_replica(bloco.block_id, recibo, origem)
+    replicas = {no.node_id for no in service.list_healthy_sources(bloco.block_id)}
+    assert len(replicas) == 3 and "novo" in replicas and origem not in replicas
+    assert service.commit_upload(original) == committed
+    assert {item["node"].node_id for item in service.gc_candidates()} == {origem}
+    service.acknowledge_gc(bloco.block_id, origem)
+    assert service.gc_candidates() == []
