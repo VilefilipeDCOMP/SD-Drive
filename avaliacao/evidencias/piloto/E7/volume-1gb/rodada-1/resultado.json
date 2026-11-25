@@ -1,0 +1,5 @@
+{
+  "estado": "falhou",
+  "categoria": "execucao",
+  "erro": "TimeoutError: Condição não confirmada em 90s"
+}

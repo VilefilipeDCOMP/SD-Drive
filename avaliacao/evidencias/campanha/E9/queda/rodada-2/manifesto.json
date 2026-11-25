@@ -1,0 +1,16 @@
+{
+  "experimento": "E9",
+  "nivel": "queda",
+  "rodada": 2,
+  "semente": 2413,
+  "tamanho_bytes": 1000000,
+  "n": 3,
+  "w": 3,
+  "clientes": 2,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 8294998016,
+  "pico_disco_projetado_bytes": 9003000000,
+  "bytes": 1000000,
+  "sha256": "6d5c82b1ecc271113a086e8279eb7003c277ada881ec1c6e25fede6761465d3f"
+}

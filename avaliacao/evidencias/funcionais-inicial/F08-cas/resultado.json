@@ -1,0 +1,41 @@
+{
+  "id": "F08-cas",
+  "estado": "passou",
+  "observado": {
+    "escritas": [
+      {
+        "versao": 2,
+        "hash": "7a35b2faef162ea2d8c204c8a22c7fa977efca6e49a75d8397068aacd18e0fc6"
+      },
+      {
+        "rejeicao": "Falha na alocação de upload: Operação abortada (Caminho com upload em andamento) (ex: lease expirado ou conflito de versão)."
+      }
+    ],
+    "leituras": [
+      {
+        "versao": 1,
+        "hash": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7"
+      },
+      {
+        "versao": 1,
+        "hash": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7"
+      },
+      {
+        "versao": 1,
+        "hash": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7"
+      },
+      {
+        "versao": 1,
+        "hash": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7"
+      },
+      {
+        "versao": 2,
+        "hash": "7a35b2faef162ea2d8c204c8a22c7fa977efca6e49a75d8397068aacd18e0fc6"
+      },
+      {
+        "versao": 2,
+        "hash": "7a35b2faef162ea2d8c204c8a22c7fa977efca6e49a75d8397068aacd18e0fc6"
+      }
+    ]
+  }
+}

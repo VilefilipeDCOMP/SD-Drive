@@ -1,0 +1,159 @@
+{
+  "id": "F06",
+  "estado": "passou",
+  "observado": {
+    "antes": {
+      "nodes": [
+        {
+          "node": {
+            "node_id": "no-04",
+            "machine_id": "maquina-4",
+            "disk_id": "disco-4",
+            "grpc_target": "storage-4:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        },
+        {
+          "node": {
+            "node_id": "no-03",
+            "machine_id": "maquina-3",
+            "disk_id": "disco-3",
+            "grpc_target": "storage-3:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        },
+        {
+          "node": {
+            "node_id": "no-02",
+            "machine_id": "maquina-2",
+            "disk_id": "disco-2",
+            "grpc_target": "storage-2:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        },
+        {
+          "node": {
+            "node_id": "no-05",
+            "machine_id": "maquina-5",
+            "disk_id": "disco-5",
+            "grpc_target": "storage-5:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        },
+        {
+          "node": {
+            "node_id": "no-01",
+            "machine_id": "maquina-1",
+            "disk_id": "disco-1",
+            "grpc_target": "storage-1:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        }
+      ],
+      "healthy_files": "1",
+      "under_replicated_files": "0",
+      "recovering_files": "0",
+      "unavailable_files": "0",
+      "running_recovery_jobs": "0"
+    },
+    "depois": {
+      "nodes": [
+        {
+          "node": {
+            "node_id": "no-04",
+            "machine_id": "maquina-4",
+            "disk_id": "disco-4",
+            "grpc_target": "storage-4:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        },
+        {
+          "node": {
+            "node_id": "no-03",
+            "machine_id": "maquina-3",
+            "disk_id": "disco-3",
+            "grpc_target": "storage-3:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "used_bytes": "60000",
+          "available_bytes": "10737358240"
+        },
+        {
+          "node": {
+            "node_id": "no-02",
+            "machine_id": "maquina-2",
+            "disk_id": "disco-2",
+            "grpc_target": "storage-2:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "used_bytes": "60000",
+          "available_bytes": "10737358240"
+        },
+        {
+          "node": {
+            "node_id": "no-05",
+            "machine_id": "maquina-5",
+            "disk_id": "disco-5",
+            "grpc_target": "storage-5:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        },
+        {
+          "node": {
+            "node_id": "no-01",
+            "machine_id": "maquina-1",
+            "disk_id": "disco-1",
+            "grpc_target": "storage-1:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "used_bytes": "60025",
+          "available_bytes": "10737358215"
+        },
+        {
+          "node": {
+            "node_id": "no-06",
+            "machine_id": "maquina-6",
+            "disk_id": "disco-6",
+            "grpc_target": "storage-6:50052"
+          },
+          "state": "NODE_ALIVE",
+          "total_bytes": "10737418240",
+          "available_bytes": "10737418240",
+          "used_bytes": "0"
+        }
+      ],
+      "healthy_files": "1",
+      "under_replicated_files": "0",
+      "recovering_files": "0",
+      "unavailable_files": "0",
+      "running_recovery_jobs": "0"
+    },
+    "bloco_mantido": "b82e9cf8-3002-4dba-92b0-5a8a69ef908f",
+    "bloco_obsoleto": "6cf88d40-5c15-409f-8fb5-de6374fb88f8",
+    "logs_retorno": "{\"ts\":\"2026-11-25T18:46:23.169Z\",\"component\":\"storage\",\"event\":\"storage.block_stored\",\"level\":\"info\",\"node_id\":\"no-01\",\"block_id\":\"6cf88d40-5c15-409f-8fb5-de6374fb88f8\",\"bytes\":25,\"duration_ms\":4,\"version\":1}\n{\"ts\":\"2026-11-25T18:46:23.247Z\",\"component\":\"storage\",\"event\":\"storage.signal\",\"level\":\"info\",\"node_id\":\"no-01\",\"signal\":\"SIGTERM\"}\n{\"ts\":\"2026-11-25T18:46:23.247Z\",\"component\":\"storage\",\"event\":\"storage.node_stopping\",\"level\":\"info\",\"node_id\":\"no-01\"}\n{\"ts\":\"2026-11-25T18:46:24.393Z\",\"component\":\"storage\",\"event\":\"storage.metrics_started\",\"level\":\"info\",\"node_id\":\"no-01\",\"port\":9100}\n{\"ts\":\"2026-11-25T18:46:24.394Z\",\"component\":\"storage\",\"event\":\"storage.node_started\",\"level\":\"info\",\"node_id\":\"no-01\",\"grpc_target\":\"storage-1:50052\",\"bind\":\"0.0.0.0:50052\",\"boot_id\":\"f780b76e-58aa-44e4-8364-b7a1b1b59197\",\"machine_id\":\"maquina-1\",\"disk_id\":\"disco-1\",\"total_bytes\":10737418240,\"used_bytes\":60025,\"blocks\":2,\"scrub_interval_seconds\":60.0,\"controller\":\"central:50051\"}\n{\"ts\":\"2026-11-25T18:46:24.395Z\",\"component\":\"storage\",\"event\":\"storage.registered\",\"level\":\"info\",\"node_id\":\"no-01\",\"boot_id\":\"f780b76e-58aa-44e4-8364-b7a1b1b59197\",\"grpc_target\":\"storage-1:50052\",\"machine_id\":\"maquina-1\",\"disk_id\":\"disco-1\",\"heartbeat_interval_seconds\":3.0}\n{\"ts\":\"2026-11-25T18:46:24.397Z\",\"component\":\"storage\",\"event\":\"storage.obsolete_block_deleted\",\"level\":\"info\",\"node_id\":\"no-01\",\"block_id\":\"6cf88d40-5c15-409f-8fb5-de6374fb88f8\"}\n{\"ts\":\"2026-11-25T18:46:24.397Z\",\"component\":\"storage\",\"event\":\"storage.reconcile_completed\",\"level\":\"info\",\"node_id\":\"no-01\",\"blocks_reported\":1,\"obsolete_received\":1,\"obsolete_deleted\":1,\"duration_ms\":1}\n"
+  }
+}

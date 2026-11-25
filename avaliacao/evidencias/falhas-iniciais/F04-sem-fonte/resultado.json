@@ -1,0 +1,9 @@
+{
+  "id": "F04-sem-fonte",
+  "estado": "passou",
+  "observado": {
+    "corrompidas": 3,
+    "rejeicao": "DownloadError: Impossível recuperar o bloco 5246d2a1-0a3a-43ef-b8c7-94d2d3e9b944 (índice 0) de nenhuma réplica disponível.",
+    "hash_referencia": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7"
+  }
+}

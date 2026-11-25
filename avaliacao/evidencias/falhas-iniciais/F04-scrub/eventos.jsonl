@@ -1,0 +1,6 @@
+{"unix_ns": 1795632365620322652, "monotonico_ns": 12315251616893, "evento": "corrupcao_injetada", "bloco": "af7fc69e-124e-4e70-8337-cf7049648319", "no": "no-01"}
+{"unix_ns": 1795632365884358604, "monotonico_ns": 12315515653200, "evento": "corrupcao_confirmada", "saida": "{\"ts\":\"2026-11-25T18:46:05.873Z\",\"component\":\"fault-injector\",\"event\":\"fault.injected\",\"level\":\"info\",\"node_id\":\"no-01\",\"fault_type\":\"corrupt\",\"block_id\":\"af7fc69e-124e-4e70-8337-cf7049648319\",\"mode\":\"truncate\",\"detail\":\"truncado de 60000 para 30000 B\"}\n"}
+{"unix_ns": 1795632368709683305, "monotonico_ns": 12318340977868, "evento": "corrupcao_detectada_por_scrub", "bloco": "af7fc69e-124e-4e70-8337-cf7049648319", "no": "no-01"}
+{"unix_ns": 1795632368712435846, "monotonico_ns": 12318343730298, "evento": "estado_replicas", "minimo": 3, "estados": {"no-03": 1, "no-05": 1, "no-02": 1, "no-01": 1, "no-04": 1}, "jobs": 0}
+{"unix_ns": 1795632368713563788, "monotonico_ns": 12318344857985, "evento": "restaurado", "minimo": 3}
+{"unix_ns": 1795632368713613946, "monotonico_ns": 12318344907921, "evento": "resumo_recuperacao", "minimo": 3, "primeiro_deficit_s": null, "primeiro_dead_s": null, "restaurado_s": 0.0015156670015130658}

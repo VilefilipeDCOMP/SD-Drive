@@ -1,0 +1,119 @@
+# HELP dcomp_storage_store_total StoreBlock por resultado
+# TYPE dcomp_storage_store_total counter
+dcomp_storage_store_total{result="ok"} 1.0
+# HELP dcomp_storage_store_created StoreBlock por resultado
+# TYPE dcomp_storage_store_created gauge
+dcomp_storage_store_created{result="ok"} 1.7956322012714486e+09
+# HELP dcomp_storage_bytes_received_total Bytes de blocos gravados
+# TYPE dcomp_storage_bytes_received_total counter
+dcomp_storage_bytes_received_total 60000.0
+# HELP dcomp_storage_bytes_received_created Bytes de blocos gravados
+# TYPE dcomp_storage_bytes_received_created gauge
+dcomp_storage_bytes_received_created 1.7956321994666665e+09
+# HELP dcomp_storage_bytes_sent_total Bytes de blocos enviados
+# TYPE dcomp_storage_bytes_sent_total counter
+# HELP dcomp_storage_get_total GetBlock por resultado
+# TYPE dcomp_storage_get_total counter
+# HELP dcomp_storage_copy_total CopyBlock por resultado
+# TYPE dcomp_storage_copy_total counter
+# HELP dcomp_storage_delete_total DeleteBlock
+# TYPE dcomp_storage_delete_total counter
+dcomp_storage_delete_total 0.0
+# HELP dcomp_storage_delete_created DeleteBlock
+# TYPE dcomp_storage_delete_created gauge
+dcomp_storage_delete_created 1.7956321994667344e+09
+# HELP dcomp_storage_corruption_detected_total Réplicas corrompidas/ausentes detectadas
+# TYPE dcomp_storage_corruption_detected_total counter
+# HELP dcomp_storage_scrub_runs_total Passadas de scrubbing concluídas
+# TYPE dcomp_storage_scrub_runs_total counter
+dcomp_storage_scrub_runs_total 0.0
+# HELP dcomp_storage_scrub_runs_created Passadas de scrubbing concluídas
+# TYPE dcomp_storage_scrub_runs_created gauge
+dcomp_storage_scrub_runs_created 1.7956321994667585e+09
+# HELP dcomp_storage_scrub_blocks_verified_total Blocos verificados pelo scrubbing
+# TYPE dcomp_storage_scrub_blocks_verified_total counter
+dcomp_storage_scrub_blocks_verified_total 0.0
+# HELP dcomp_storage_scrub_blocks_verified_created Blocos verificados pelo scrubbing
+# TYPE dcomp_storage_scrub_blocks_verified_created gauge
+dcomp_storage_scrub_blocks_verified_created 1.79563219946677e+09
+# HELP dcomp_storage_scrub_last_duration_seconds Duração da última passada
+# TYPE dcomp_storage_scrub_last_duration_seconds gauge
+dcomp_storage_scrub_last_duration_seconds 0.0
+# HELP dcomp_storage_store_seconds Latência de StoreBlock
+# TYPE dcomp_storage_store_seconds histogram
+dcomp_storage_store_seconds_bucket{le="0.005"} 0.0
+dcomp_storage_store_seconds_bucket{le="0.01"} 1.0
+dcomp_storage_store_seconds_bucket{le="0.025"} 1.0
+dcomp_storage_store_seconds_bucket{le="0.05"} 1.0
+dcomp_storage_store_seconds_bucket{le="0.1"} 1.0
+dcomp_storage_store_seconds_bucket{le="0.25"} 1.0
+dcomp_storage_store_seconds_bucket{le="0.5"} 1.0
+dcomp_storage_store_seconds_bucket{le="1.0"} 1.0
+dcomp_storage_store_seconds_bucket{le="2.5"} 1.0
+dcomp_storage_store_seconds_bucket{le="5.0"} 1.0
+dcomp_storage_store_seconds_bucket{le="10.0"} 1.0
+dcomp_storage_store_seconds_bucket{le="30.0"} 1.0
+dcomp_storage_store_seconds_bucket{le="60.0"} 1.0
+dcomp_storage_store_seconds_bucket{le="120.0"} 1.0
+dcomp_storage_store_seconds_bucket{le="+Inf"} 1.0
+dcomp_storage_store_seconds_count 1.0
+dcomp_storage_store_seconds_sum 0.0076392910013964865
+# HELP dcomp_storage_store_seconds_created Latência de StoreBlock
+# TYPE dcomp_storage_store_seconds_created gauge
+dcomp_storage_store_seconds_created 1.7956321994668233e+09
+# HELP dcomp_storage_get_seconds Latência de GetBlock
+# TYPE dcomp_storage_get_seconds histogram
+dcomp_storage_get_seconds_bucket{le="0.005"} 0.0
+dcomp_storage_get_seconds_bucket{le="0.01"} 0.0
+dcomp_storage_get_seconds_bucket{le="0.025"} 0.0
+dcomp_storage_get_seconds_bucket{le="0.05"} 0.0
+dcomp_storage_get_seconds_bucket{le="0.1"} 0.0
+dcomp_storage_get_seconds_bucket{le="0.25"} 0.0
+dcomp_storage_get_seconds_bucket{le="0.5"} 0.0
+dcomp_storage_get_seconds_bucket{le="1.0"} 0.0
+dcomp_storage_get_seconds_bucket{le="2.5"} 0.0
+dcomp_storage_get_seconds_bucket{le="5.0"} 0.0
+dcomp_storage_get_seconds_bucket{le="10.0"} 0.0
+dcomp_storage_get_seconds_bucket{le="30.0"} 0.0
+dcomp_storage_get_seconds_bucket{le="60.0"} 0.0
+dcomp_storage_get_seconds_bucket{le="120.0"} 0.0
+dcomp_storage_get_seconds_bucket{le="+Inf"} 0.0
+dcomp_storage_get_seconds_count 0.0
+dcomp_storage_get_seconds_sum 0.0
+# HELP dcomp_storage_get_seconds_created Latência de GetBlock
+# TYPE dcomp_storage_get_seconds_created gauge
+dcomp_storage_get_seconds_created 1.7956321994668946e+09
+# HELP dcomp_storage_copy_seconds Latência de CopyBlock
+# TYPE dcomp_storage_copy_seconds histogram
+dcomp_storage_copy_seconds_bucket{le="0.005"} 0.0
+dcomp_storage_copy_seconds_bucket{le="0.01"} 0.0
+dcomp_storage_copy_seconds_bucket{le="0.025"} 0.0
+dcomp_storage_copy_seconds_bucket{le="0.05"} 0.0
+dcomp_storage_copy_seconds_bucket{le="0.1"} 0.0
+dcomp_storage_copy_seconds_bucket{le="0.25"} 0.0
+dcomp_storage_copy_seconds_bucket{le="0.5"} 0.0
+dcomp_storage_copy_seconds_bucket{le="1.0"} 0.0
+dcomp_storage_copy_seconds_bucket{le="2.5"} 0.0
+dcomp_storage_copy_seconds_bucket{le="5.0"} 0.0
+dcomp_storage_copy_seconds_bucket{le="10.0"} 0.0
+dcomp_storage_copy_seconds_bucket{le="30.0"} 0.0
+dcomp_storage_copy_seconds_bucket{le="60.0"} 0.0
+dcomp_storage_copy_seconds_bucket{le="120.0"} 0.0
+dcomp_storage_copy_seconds_bucket{le="+Inf"} 0.0
+dcomp_storage_copy_seconds_count 0.0
+dcomp_storage_copy_seconds_sum 0.0
+# HELP dcomp_storage_copy_seconds_created Latência de CopyBlock
+# TYPE dcomp_storage_copy_seconds_created gauge
+dcomp_storage_copy_seconds_created 1.7956321994671586e+09
+# HELP dcomp_storage_total_bytes Capacidade lógica do nó
+# TYPE dcomp_storage_total_bytes gauge
+dcomp_storage_total_bytes 1.073741824e+10
+# HELP dcomp_storage_used_bytes Bytes usados (persistidos + reservados)
+# TYPE dcomp_storage_used_bytes gauge
+dcomp_storage_used_bytes 60000.0
+# HELP dcomp_storage_available_bytes Bytes disponíveis (cota lógica e disco físico)
+# TYPE dcomp_storage_available_bytes gauge
+dcomp_storage_available_bytes 1.073735824e+10
+# HELP dcomp_storage_blocks Blocos armazenados
+# TYPE dcomp_storage_blocks gauge
+dcomp_storage_blocks 1.0

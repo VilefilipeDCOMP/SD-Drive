@@ -1,0 +1,244 @@
+{
+  "E1": [
+    [
+      "nos-3",
+      {
+        "nos": 3,
+        "clientes": 8
+      }
+    ],
+    [
+      "nos-5",
+      {
+        "nos": 5,
+        "clientes": 8
+      }
+    ],
+    [
+      "nos-8",
+      {
+        "nos": 8,
+        "clientes": 8
+      }
+    ],
+    [
+      "nos-12",
+      {
+        "nos": 12,
+        "clientes": 8
+      }
+    ]
+  ],
+  "E2": [
+    [
+      "clientes-1",
+      {
+        "clientes": 1
+      }
+    ],
+    [
+      "clientes-2",
+      {
+        "clientes": 2
+      }
+    ],
+    [
+      "clientes-4",
+      {
+        "clientes": 4
+      }
+    ],
+    [
+      "clientes-8",
+      {
+        "clientes": 8
+      }
+    ],
+    [
+      "clientes-16",
+      {
+        "clientes": 16
+      }
+    ],
+    [
+      "clientes-32",
+      {
+        "clientes": 32
+      }
+    ]
+  ],
+  "E3": [
+    [
+      "bytes-1000",
+      {
+        "bytes": 1000,
+        "clientes": 1
+      }
+    ],
+    [
+      "bytes-100000",
+      {
+        "bytes": 100000,
+        "clientes": 1
+      }
+    ],
+    [
+      "bytes-1000000",
+      {
+        "bytes": 1000000,
+        "clientes": 1
+      }
+    ],
+    [
+      "bytes-10000000",
+      {
+        "bytes": 10000000,
+        "clientes": 1
+      }
+    ],
+    [
+      "bytes-100000000",
+      {
+        "bytes": 100000000,
+        "clientes": 1
+      }
+    ],
+    [
+      "bytes-1000000000",
+      {
+        "bytes": 1000000000,
+        "clientes": 1
+      }
+    ]
+  ],
+  "E4": [
+    [
+      "arquivos-1000",
+      {
+        "arquivos": 1000,
+        "bytes": 1000
+      }
+    ],
+    [
+      "arquivos-10000",
+      {
+        "arquivos": 10000,
+        "bytes": 1000
+      }
+    ],
+    [
+      "arquivos-100000",
+      {
+        "arquivos": 100000,
+        "bytes": 1000
+      }
+    ]
+  ],
+  "E5": [
+    [
+      "replicas-1",
+      {
+        "n": 1,
+        "clientes": 1
+      }
+    ],
+    [
+      "replicas-2",
+      {
+        "n": 2,
+        "clientes": 1
+      }
+    ],
+    [
+      "replicas-3",
+      {
+        "n": 3,
+        "clientes": 1
+      }
+    ],
+    [
+      "replicas-4",
+      {
+        "n": 4,
+        "clientes": 1
+      }
+    ]
+  ],
+  "E6": [
+    [
+      "padrao",
+      {}
+    ],
+    [
+      "cifrado",
+      {
+        "cifrado": true
+      }
+    ],
+    [
+      "leitura-servidor-off",
+      {
+        "verificar_leitura": false
+      }
+    ]
+  ],
+  "E7": [
+    [
+      "volume-1gb",
+      {
+        "volume": 1000000000
+      }
+    ],
+    [
+      "volume-5gb",
+      {
+        "volume": 5000000000
+      }
+    ],
+    [
+      "volume-10gb",
+      {
+        "volume": 10000000000
+      }
+    ],
+    [
+      "volume-500mb",
+      {
+        "volume": 500000000
+      }
+    ],
+    [
+      "nos-8",
+      {
+        "volume": 1000000000,
+        "nos": 8
+      }
+    ],
+    [
+      "copias-1",
+      {
+        "volume": 1000000000,
+        "copias": 1
+      }
+    ]
+  ],
+  "E8": [
+    [
+      "entrada",
+      {
+        "extras": 1,
+        "clientes": 2,
+        "bytes": 1000000
+      }
+    ]
+  ],
+  "E9": [
+    [
+      "queda",
+      {
+        "clientes": 2,
+        "bytes": 1000000
+      }
+    ]
+  ]
+}

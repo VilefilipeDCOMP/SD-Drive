@@ -1,0 +1,16 @@
+{
+  "experimento": "E6",
+  "nivel": "cifrado",
+  "rodada": 3,
+  "semente": 2414,
+  "tamanho_bytes": 10000000,
+  "n": 3,
+  "w": 3,
+  "clientes": 1,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 3088703488,
+  "pico_disco_projetado_bytes": 9020000000,
+  "cifrado": true,
+  "sha256": "24f4606eaca847b763ce1d02c83d590a80f1102a8cee481dbabbc2dddb93f484"
+}

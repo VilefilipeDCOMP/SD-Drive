@@ -1,0 +1,15 @@
+{
+  "experimento": "E5",
+  "nivel": "replicas-1",
+  "rodada": 2,
+  "semente": 2413,
+  "tamanho_bytes": 10000000,
+  "n": 1,
+  "w": 1,
+  "clientes": 1,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 7966556160,
+  "pico_disco_projetado_bytes": 3020000000,
+  "sha256": "9a002cb0aac008d5719a632c9a1fb903ac43aaa1f7442e10cc31a8296765919f"
+}

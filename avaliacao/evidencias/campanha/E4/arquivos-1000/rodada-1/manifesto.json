@@ -1,0 +1,17 @@
+{
+  "experimento": "E4",
+  "nivel": "arquivos-1000",
+  "rodada": 1,
+  "semente": 2412,
+  "tamanho_bytes": 1000,
+  "n": 3,
+  "w": 3,
+  "clientes": 1,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 8767201280,
+  "pico_disco_projetado_bytes": 9000002000,
+  "arquivos": 1000,
+  "bytes": 1000,
+  "sha256": "39a402dc66db346f291a84085d6b7e5900f6e535c2dd2a90b363de83cecd703a"
+}

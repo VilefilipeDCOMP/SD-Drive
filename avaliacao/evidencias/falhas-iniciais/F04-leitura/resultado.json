@@ -1,0 +1,70 @@
+{
+  "id": "F04-leitura",
+  "estado": "passou",
+  "observado": {
+    "sha256": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+    "estado": {
+      "minimo": 2,
+      "primeiro_deficit_s": 0.0028520939995360095,
+      "primeiro_dead_s": null,
+      "restaurado_s": 0.40833838199978345
+    },
+    "bloco": "fd4f1b2f-9cf8-467f-86ec-5b7fa00ddf8e",
+    "replicas": {
+      "file": {
+        "file_id": "48993ffc-1d2d-4a62-965f-6e65476c7958",
+        "path": "/arquivo",
+        "version": "1",
+        "plaintext_size_bytes": "60000",
+        "plaintext_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+        "encryption": "ENCRYPTION_NONE",
+        "state": "FILE_COMMITTED",
+        "replication_state": "REPLICATION_HEALTHY",
+        "desired_replica_count": 3,
+        "created_at_unix_ms": "1795632358092",
+        "updated_at_unix_ms": "1795632358092"
+      },
+      "chunks": [
+        {
+          "manifest": {
+            "block_id": "fd4f1b2f-9cf8-467f-86ec-5b7fa00ddf8e",
+            "stored_size_bytes": "60000",
+            "storage_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+            "index": 0,
+            "nonce": ""
+          },
+          "replicas": [
+            {
+              "node": {
+                "node_id": "no-02",
+                "machine_id": "maquina-2",
+                "disk_id": "disco-2",
+                "grpc_target": "storage-2:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-03",
+                "machine_id": "maquina-3",
+                "disk_id": "disco-3",
+                "grpc_target": "storage-3:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-04",
+                "machine_id": "maquina-4",
+                "disk_id": "disco-4",
+                "grpc_target": "storage-4:50052"
+              },
+              "healthy": true
+            }
+          ]
+        }
+      ],
+      "is_directory": false
+    }
+  }
+}

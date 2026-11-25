@@ -1,0 +1,3 @@
+{"unix_ns": 1795632918925603519, "monotonico_ns": 12868556898127, "evento": "inicio_entrada", "no": "storage-6"}
+{"unix_ns": 1795632920099102243, "monotonico_ns": 12869730396549, "evento": "registro_confirmado", "no": "storage-6"}
+{"unix_ns": 1795632922099626927, "monotonico_ns": 12871730920984, "evento": "janela_medida", "inicio_ns": 12866555708909, "fim_ns": 12871730876590, "escritas_confirmadas": 70, "limite_bytes": 3000000000, "admitidos_bytes": 70000000, "alvo_s": 6}

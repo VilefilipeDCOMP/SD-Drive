@@ -1,0 +1,98 @@
+[
+  {
+    "etapa": "sha256_arquivo_completo_em_memoria",
+    "rodada": 1,
+    "bytes": 10000000,
+    "duracao_ns": 23701676,
+    "cpu_ns": 23035337,
+    "hash": "60a40ad49172bf8a1edd51b9f356d4649a3c72f6a9ffcf4b934cdf9a48a3a733"
+  },
+  {
+    "etapa": "sha256_arquivo_completo_em_memoria",
+    "rodada": 2,
+    "bytes": 10000000,
+    "duracao_ns": 23158873,
+    "cpu_ns": 22621824,
+    "hash": "60a40ad49172bf8a1edd51b9f356d4649a3c72f6a9ffcf4b934cdf9a48a3a733"
+  },
+  {
+    "etapa": "sha256_arquivo_completo_em_memoria",
+    "rodada": 3,
+    "bytes": 10000000,
+    "duracao_ns": 24749064,
+    "cpu_ns": 23965939,
+    "hash": "60a40ad49172bf8a1edd51b9f356d4649a3c72f6a9ffcf4b934cdf9a48a3a733"
+  },
+  {
+    "etapa": "sha256_blocos_de_4MiB_em_memoria",
+    "rodada": 1,
+    "bytes": 10000000,
+    "duracao_ns": 23899375,
+    "cpu_ns": 23355786,
+    "hash": [
+      "18d7ed61cbb7647e8f8feba357d24a49a235fa918ca3fc1f95504798706541a1",
+      "6528b6e638fe187129ef70ecd92cf003b60a1c14de48781d893fd57bb3a5040e",
+      "7a725505fe6ffa31538107841324222d2b1cd2e9542b34e7b435ffe7716395ae"
+    ]
+  },
+  {
+    "etapa": "sha256_blocos_de_4MiB_em_memoria",
+    "rodada": 2,
+    "bytes": 10000000,
+    "duracao_ns": 23809156,
+    "cpu_ns": 23187501,
+    "hash": [
+      "18d7ed61cbb7647e8f8feba357d24a49a235fa918ca3fc1f95504798706541a1",
+      "6528b6e638fe187129ef70ecd92cf003b60a1c14de48781d893fd57bb3a5040e",
+      "7a725505fe6ffa31538107841324222d2b1cd2e9542b34e7b435ffe7716395ae"
+    ]
+  },
+  {
+    "etapa": "sha256_blocos_de_4MiB_em_memoria",
+    "rodada": 3,
+    "bytes": 10000000,
+    "duracao_ns": 23271745,
+    "cpu_ns": 22874880,
+    "hash": [
+      "18d7ed61cbb7647e8f8feba357d24a49a235fa918ca3fc1f95504798706541a1",
+      "6528b6e638fe187129ef70ecd92cf003b60a1c14de48781d893fd57bb3a5040e",
+      "7a725505fe6ffa31538107841324222d2b1cd2e9542b34e7b435ffe7716395ae"
+    ]
+  },
+  {
+    "etapa": "aes_gcm_blocos_de_4MiB_em_memoria",
+    "rodada": 1,
+    "bytes": 10000000,
+    "duracao_ns": 6824559,
+    "cpu_ns": 6768350,
+    "hash": [
+      "2e815abdcfef905d6259964f78adcdeb8b5b5ed9fa3b67846e9603304c9933e5",
+      "7d10360a8421beabbd714ade8e0473786e7f72489b35aca97d3bb3c3c0cfe89c",
+      "a6cb816c23aae7c5ab54a0d600a1ae0d51c4a84bb7392742cfcdce3c786f4810"
+    ]
+  },
+  {
+    "etapa": "aes_gcm_blocos_de_4MiB_em_memoria",
+    "rodada": 2,
+    "bytes": 10000000,
+    "duracao_ns": 8993547,
+    "cpu_ns": 8774777,
+    "hash": [
+      "cdb94fc994f7f193de3449452a824abeb7babbfd13bec8f2edb446befdebd8a2",
+      "e67ecd159bd14a63a0c5bf05bd4aa18db9fa0e259b3b447c12fa04f08dfa7b83",
+      "c1f9ab7d611aa2a9f8ff16d4b4129059ae9c19d6683cc809bd4161e251d03e5a"
+    ]
+  },
+  {
+    "etapa": "aes_gcm_blocos_de_4MiB_em_memoria",
+    "rodada": 3,
+    "bytes": 10000000,
+    "duracao_ns": 6445843,
+    "cpu_ns": 6255863,
+    "hash": [
+      "212a1be1f45a7922563dddc1551489bc6ce40fc7f216e832a7f188c461043def",
+      "47fd84db783c0a823a5e52f890ae073fcb21de52a970bdfa5dd5435a4115358e",
+      "1e783900ff09ebc588c4cf814f7258bf849c426ab3dc082750262f35903d2184"
+    ]
+  }
+]

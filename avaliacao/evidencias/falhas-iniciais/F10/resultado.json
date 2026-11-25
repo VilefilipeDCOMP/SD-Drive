@@ -1,0 +1,6 @@
+{
+  "id": "F10",
+  "estado": "falhou",
+  "categoria": "produto",
+  "observado": "TimeoutError: Condição não confirmada em 45s"
+}

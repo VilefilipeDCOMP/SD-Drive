@@ -68,7 +68,7 @@ docker compose run --rm cli status
 docker compose run --rm --entrypoint python cli -m observability.status_cli --target central:50051 --watch 2
 ```
 
-Para solicitar o esvaziamento de um nó, copie o UUID exibido no `status` e passe-o como argumento de `docker compose run --rm cli drain`. A resposta indica que a solicitação foi aceita. Use `stat` para conferir as réplicas do arquivo, pois os contadores de arquivos do `status` têm um defeito conhecido.
+Para solicitar o esvaziamento de um nó, copie o UUID exibido no `status` e passe-o como argumento de `docker compose run --rm cli drain`. A resposta indica que a solicitação foi aceita. Antes de retirar o nó, confira o evento de conclusão e use `stat` para verificar N réplicas em outros nós. O coletor remove as cópias antigas depois da migração.
 
 ---
 
@@ -184,3 +184,27 @@ SD-Drive/
 ├── config.example.yaml
 └── requirements.txt
 ```
+
+## Avaliação da Parte 2
+
+A campanha de desempenho usa a tag `parte2-inicial`. Os retestes da correção de drain usam o código da tag `parte2-avaliada`. O [relatório de testes](avaliacao/relatorio/RELATORIO.md) reúne resultados, gráficos e links para os dados brutos. A [matriz](avaliacao/MATRIZ.md) liga cada requisito à sua evidência. O [acompanhamento](avaliacao/ACOMPANHAMENTO.md) registra o andamento e os retestes.
+
+Os scripts usam Docker Compose, Python com as dependências de `requirements-dev.txt` e a imagem local `dcomp-drive:dev`. Se a imagem estiver ausente, gere-a com `docker build -t dcomp-drive:dev .`. Os contêineres carregam o código avaliado por montagem somente leitura. O Compose de cada rodada usa uma sub-rede, volumes e portas locais próprios. O script preserva os recursos de outros projetos.
+
+```bash
+bash avaliacao/rodar.sh preparar --saida avaliacao/evidencias/meu-pre-teste
+bash avaliacao/rodar.sh funcionais --saida avaliacao/evidencias/meus-funcionais
+bash avaliacao/rodar.sh falhas --saida avaliacao/evidencias/minhas-falhas
+bash avaliacao/rodar.sh experimentos --saida avaliacao/evidencias/minha-campanha --grupos E1 E2 --repeticoes 3 --segundos 6
+```
+
+Use `--grupos E1:nos-3` para selecionar um nível. Informe um diretório distinto para um piloto, por exemplo `avaliacao/evidencias/piloto`. Mantenha a mesma duração e a mesma versão ao completar uma série. O executor preserva rodadas já registradas e roda as pendentes em ordem. Use `SD_PARTE2_PYTHON` para indicar outra instalação Python com as dependências e `SD_PARTE2_FONTE` para apontar para uma cópia da tag extraída com `git archive`.
+
+Instale Matplotlib no Python usado para a análise. Em seguida, gere e confira o relatório.
+
+```bash
+python avaliacao/analise.py analisar avaliacao/evidencias
+python avaliacao/analise.py validar avaliacao/evidencias
+```
+
+Consulte o [registro de incidentes](avaliacao/INCIDENTES.md) para limites, desvios e correções. Os arquivos JSONL registram operações, recursos e eventos. Os logs dos componentes estão em gzip e podem ser lidos com `zcat`.

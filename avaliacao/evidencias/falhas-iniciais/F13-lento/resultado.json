@@ -1,0 +1,104 @@
+{
+  "id": "F13-lento",
+  "estado": "passou",
+  "observado": {
+    "hashes": {
+      "/arquivo": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+      "/carga-0": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-1": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-3": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-4": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-5": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-6": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-7": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-8": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-9": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-10": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-11": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-12": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-13": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-14": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-15": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-16": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-17": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-18": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-19": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-20": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-21": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-22": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-23": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-24": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033"
+    },
+    "janela": {
+      "minimo": 2,
+      "primeiro_deficit_s": 0.0014089149990468286,
+      "primeiro_dead_s": 29.090611720999732,
+      "restaurado_s": 12.491198170000644
+    },
+    "replicas": {
+      "file": {
+        "file_id": "004d4c68-19a1-4a7d-b09c-75cbff4fb629",
+        "path": "/arquivo",
+        "version": "1",
+        "plaintext_size_bytes": "60000",
+        "plaintext_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+        "encryption": "ENCRYPTION_NONE",
+        "state": "FILE_COMMITTED",
+        "replication_state": "REPLICATION_HEALTHY",
+        "desired_replica_count": 3,
+        "created_at_unix_ms": "1795632515488",
+        "updated_at_unix_ms": "1795632515488"
+      },
+      "chunks": [
+        {
+          "manifest": {
+            "block_id": "fca6b7df-58e0-4d64-91c4-78b6355e8a40",
+            "stored_size_bytes": "60000",
+            "storage_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+            "index": 0,
+            "nonce": ""
+          },
+          "replicas": [
+            {
+              "node": {
+                "node_id": "no-01",
+                "machine_id": "maquina-1",
+                "disk_id": "disco-1",
+                "grpc_target": "storage-1:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-02",
+                "machine_id": "maquina-2",
+                "disk_id": "disco-2",
+                "grpc_target": "storage-2:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-03",
+                "machine_id": "maquina-3",
+                "disk_id": "disco-3",
+                "grpc_target": "storage-3:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-04",
+                "machine_id": "maquina-4",
+                "disk_id": "disco-4",
+                "grpc_target": "storage-4:50052"
+              },
+              "healthy": true
+            }
+          ]
+        }
+      ],
+      "is_directory": false
+    }
+  }
+}

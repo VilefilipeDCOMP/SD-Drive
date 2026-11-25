@@ -1,0 +1,63 @@
+{
+  "id": "F01-F02",
+  "estado": "passou",
+  "observado": {
+    "sha256": "c212eeff508f73cd035eb547c73c98e464a92f201a694a020b03811e67851985",
+    "metadados": {
+      "file": {
+        "file_id": "a1d08df9-8de5-4c14-bd8d-db65b4e8bbb6",
+        "path": "/destino/b",
+        "version": "1",
+        "plaintext_size_bytes": "6600",
+        "plaintext_sha256": "whLu/1CPc80DXrVHxzyY5GSpLyAaaUoCCwOBHmeFGYU=",
+        "encryption": "ENCRYPTION_NONE",
+        "state": "FILE_COMMITTED",
+        "replication_state": "REPLICATION_HEALTHY",
+        "desired_replica_count": 3,
+        "created_at_unix_ms": "1795632166179",
+        "updated_at_unix_ms": "1795632168866"
+      },
+      "chunks": [
+        {
+          "manifest": {
+            "block_id": "423f9053-49ae-4bca-95d0-38bb652768bd",
+            "stored_size_bytes": "6600",
+            "storage_sha256": "whLu/1CPc80DXrVHxzyY5GSpLyAaaUoCCwOBHmeFGYU=",
+            "index": 0,
+            "nonce": ""
+          },
+          "replicas": [
+            {
+              "node": {
+                "node_id": "no-01",
+                "machine_id": "maquina-1",
+                "disk_id": "disco-1",
+                "grpc_target": "storage-1:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-02",
+                "machine_id": "maquina-2",
+                "disk_id": "disco-2",
+                "grpc_target": "storage-2:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-03",
+                "machine_id": "maquina-3",
+                "disk_id": "disco-3",
+                "grpc_target": "storage-3:50052"
+              },
+              "healthy": true
+            }
+          ]
+        }
+      ],
+      "is_directory": false
+    }
+  }
+}

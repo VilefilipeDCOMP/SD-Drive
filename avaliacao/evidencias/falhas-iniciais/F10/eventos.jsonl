@@ -1,0 +1,2 @@
+{"unix_ns": 1795632422184116512, "monotonico_ns": 12371815411122, "evento": "falha_injetada", "servico": "central", "tipo": "queda"}
+{"unix_ns": 1795632422624918235, "monotonico_ns": 12372256212556, "evento": "falha_confirmada", "servico": "central", "tipo": "queda"}

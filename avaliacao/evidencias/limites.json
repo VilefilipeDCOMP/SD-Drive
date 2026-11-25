@@ -1,0 +1,18 @@
+{
+  "E4:arquivos-10000": {
+    "evidencia": "piloto/E4/arquivos-10000/rodada-1/resultado.json",
+    "motivo": "O piloto admitiu 1.049 arquivos em 181,78 s e atingiu o orçamento de semeadura de 180 s. A campanha completa usou a maior faixa prescrita que coube nesse orçamento, de 1.000 arquivos."
+  },
+  "E4:arquivos-100000": {
+    "evidencia": "piloto/E4/arquivos-10000/rodada-1/resultado.json",
+    "motivo": "A faixa intermediária de 10.000 arquivos atingiu o orçamento da campanha a 1.049 arquivos. A faixa de 100.000 ficou fora desse orçamento e não foi iniciada."
+  },
+  "E7:volume-5gb": {
+    "evidencia": "piloto-cota/E7/volume-5gb/rodada-1/resultado.json",
+    "motivo": "A cota padrão recusou a última gravação aos 4,875 GB. Com cota lógica de 15 GB por nó, a semeadura de 5 GB terminou e a falha foi injetada. A restauração completa excedeu o limite de observação de 180 s. O mínimo permaneceu em duas réplicas e os logs registraram 537.748.736 bytes copiados no cluster."
+  },
+  "E7:volume-10gb": {
+    "evidencia": "piloto-cota/E7/volume-5gb/rodada-1/resultado.json",
+    "motivo": "A faixa intermediária de 5 GB, com cota ampliada e semeadura concluída, não restaurou N no horizonte da campanha. A faixa de 10 GB ficou fora desse orçamento e não foi iniciada. A maior faixa concluída em três rodadas foi 1 GB."
+  }
+}

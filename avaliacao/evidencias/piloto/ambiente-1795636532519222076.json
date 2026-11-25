@@ -1,0 +1,14 @@
+{
+  "host": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+  "cpus_logicas": 12,
+  "memoria_disponivel_bytes": 4432707584,
+  "commit": "5dd9485efc67a526e5a9291cf9515d8417266183",
+  "tag_inicial": "5dd9485efc67a526e5a9291cf9515d8417266183",
+  "disco_livre_bytes": 76160110592,
+  "docker_raiz": "/var/lib/docker",
+  "docker_driver": "overlay2",
+  "docker_versao": "29.10.0",
+  "compose_versao": "Docker Compose version 5.8.0",
+  "imagem": "sha256:5601a56f40d05e86744a092c4cfc0eddf83bfaaa180bf57be4b1905f7bb73052",
+  "python_gerador": "3.13.7"
+}

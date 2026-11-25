@@ -1,0 +1,192 @@
+name: sdparte2-d798ce8746b1
+networks:
+  default:
+    ipam:
+      config:
+      - subnet: 198.19.139.0/24
+services:
+  central:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec python
+      -m central
+    entrypoint: &id001
+    - sh
+    - -ec
+    environment:
+      DCOMP_CONFIG: /avaliado/central.yaml
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    ports:
+    - host_ip: 127.0.0.1
+      target: 50051
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - central:/data
+    - /home/vile/orca/workspaces/SD-Drive/testes-parte2/avaliacao/evidencias/campanha/E6/cifrado/rodada-3/central.yaml:/avaliado/central.yaml:ro
+  cli:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec sleep
+      infinity
+    entrypoint: *id001
+    environment:
+      DCOMP_CLIENT__CENTRAL_TARGET: central:50051
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - /home/vile/orca/workspaces/SD-Drive/testes-parte2/avaliacao/evidencias/campanha/E6/cifrado/rodada-3:/work
+  storage-1:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec python
+      -m storage
+    entrypoint: *id001
+    environment:
+      DCOMP_CONTROLLER_TARGET: central:50051
+      DCOMP_DISK_ID: disco-1
+      DCOMP_MACHINE_ID: maquina-1
+      DCOMP_NODE_ID: no-01
+      DCOMP_STORAGE_ADVERTISE: storage-1:50052
+      DCOMP_STORAGE_CAPACITY_BYTES: '10737418240'
+      DCOMP_STORAGE_SCRUB_INTERVAL_SECONDS: '60'
+      DCOMP_STORAGE_VERIFY_ON_READ: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    ports:
+    - host_ip: 127.0.0.1
+      target: 50052
+    - host_ip: 127.0.0.1
+      target: 9100
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - storage-1:/data
+  storage-2:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec python
+      -m storage
+    entrypoint: *id001
+    environment:
+      DCOMP_CONTROLLER_TARGET: central:50051
+      DCOMP_DISK_ID: disco-2
+      DCOMP_MACHINE_ID: maquina-2
+      DCOMP_NODE_ID: no-02
+      DCOMP_STORAGE_ADVERTISE: storage-2:50052
+      DCOMP_STORAGE_CAPACITY_BYTES: '10737418240'
+      DCOMP_STORAGE_SCRUB_INTERVAL_SECONDS: '60'
+      DCOMP_STORAGE_VERIFY_ON_READ: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    ports:
+    - host_ip: 127.0.0.1
+      target: 50052
+    - host_ip: 127.0.0.1
+      target: 9100
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - storage-2:/data
+  storage-3:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec python
+      -m storage
+    entrypoint: *id001
+    environment:
+      DCOMP_CONTROLLER_TARGET: central:50051
+      DCOMP_DISK_ID: disco-3
+      DCOMP_MACHINE_ID: maquina-3
+      DCOMP_NODE_ID: no-03
+      DCOMP_STORAGE_ADVERTISE: storage-3:50052
+      DCOMP_STORAGE_CAPACITY_BYTES: '10737418240'
+      DCOMP_STORAGE_SCRUB_INTERVAL_SECONDS: '60'
+      DCOMP_STORAGE_VERIFY_ON_READ: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    ports:
+    - host_ip: 127.0.0.1
+      target: 50052
+    - host_ip: 127.0.0.1
+      target: 9100
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - storage-3:/data
+  storage-4:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec python
+      -m storage
+    entrypoint: *id001
+    environment:
+      DCOMP_CONTROLLER_TARGET: central:50051
+      DCOMP_DISK_ID: disco-4
+      DCOMP_MACHINE_ID: maquina-4
+      DCOMP_NODE_ID: no-04
+      DCOMP_STORAGE_ADVERTISE: storage-4:50052
+      DCOMP_STORAGE_CAPACITY_BYTES: '10737418240'
+      DCOMP_STORAGE_SCRUB_INTERVAL_SECONDS: '60'
+      DCOMP_STORAGE_VERIFY_ON_READ: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    ports:
+    - host_ip: 127.0.0.1
+      target: 50052
+    - host_ip: 127.0.0.1
+      target: 9100
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - storage-4:/data
+  storage-5:
+    command:
+    - mkdir -p /tmp/stubs && python -m grpc_tools.protoc -I/avaliado/proto --python_out=/tmp/stubs
+      --grpc_python_out=/tmp/stubs /avaliado/proto/dcomp_drive.proto && exec python
+      -m storage
+    entrypoint: *id001
+    environment:
+      DCOMP_CONTROLLER_TARGET: central:50051
+      DCOMP_DISK_ID: disco-5
+      DCOMP_MACHINE_ID: maquina-5
+      DCOMP_NODE_ID: no-05
+      DCOMP_STORAGE_ADVERTISE: storage-5:50052
+      DCOMP_STORAGE_CAPACITY_BYTES: '10737418240'
+      DCOMP_STORAGE_SCRUB_INTERVAL_SECONDS: '60'
+      DCOMP_STORAGE_VERIFY_ON_READ: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: /avaliado/src:/tmp/stubs
+    image: dcomp-drive:dev
+    ports:
+    - host_ip: 127.0.0.1
+      target: 50052
+    - host_ip: 127.0.0.1
+      target: 9100
+    pull_policy: never
+    volumes:
+    - /tmp/sdparte2-base.0sjliiST/src:/avaliado/src:ro
+    - /tmp/sdparte2-base.0sjliiST/proto:/avaliado/proto:ro
+    - storage-5:/data
+volumes:
+  central: {}
+  storage-1: {}
+  storage-2: {}
+  storage-3: {}
+  storage-4: {}
+  storage-5: {}

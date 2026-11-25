@@ -1,0 +1,41 @@
+id,estado,categoria,observado,evidencia
+F04-leitura,passou,,Detalhes na evidência,evidencias/falhas-candidato/F04-leitura
+F05-queda,passou,,Detalhes na evidência,evidencias/falhas-candidato/F05-queda
+F07-drain,passou,,Detalhes na evidência,evidencias/falhas-candidato/F07-drain
+F07-drain-unica,passou,,Detalhes na evidência,evidencias/falhas-candidato/F07-drain-unica
+F04-leitura,interrompido,infraestrutura experimental,Executor encerrado com SIGTERM antes de concluir o caso,evidencias/falhas-candidato-interrompidas/F04-leitura
+F04-leitura,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F04-leitura
+F04-scrub,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F04-scrub
+F04-sem-fonte,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F04-sem-fonte
+F05-n-menos-1,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F05-n-menos-1
+F05-queda,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F05-queda
+F06,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F06
+F07-drain,falhou,produto,TimeoutError: Condição não confirmada em 25s,evidencias/falhas-iniciais/F07-drain
+F10,falhou,infraestrutura experimental,TimeoutError: Condição não confirmada em 45s,evidencias/falhas-iniciais/F10
+F13-disco,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F13-disco
+F13-lento,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F13-lento
+F13-particao,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F13-particao
+F13-stream,passou,,Detalhes na evidência,evidencias/falhas-iniciais/F13-stream
+F10,passou,,Detalhes na evidência,evidencias/falhas-reteste-infra/F10
+F13-disco,passou,,Detalhes na evidência,evidencias/falhas-reteste-infra/F13-disco
+F01-F02,passou,,Detalhes na evidência,evidencias/funcionais-complementares/F01-F02
+F03-disco,passou,,InsufficientNodesError: Não há nós suficientes elegíveis para atender o fator de replicação (exclusões acumuladas: []). Condição prévia não atendida: Sem N destinos distintos com capacidade suficiente.,evidencias/funcionais-complementares/F03-disco
+F08-lease,passou,,Detalhes na evidência,evidencias/funcionais-complementares/F08-lease
+F09,passou,,Detalhes na evidência,evidencias/funcionais-complementares/F09
+F01-F02,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F01-F02
+F03-dominios,passou,,InsufficientNodesError: Não há nós suficientes elegíveis para atender o fator de replicação (exclusões acumuladas: []). Condição prévia não atendida: Sem N destinos distintos com capacidade suficiente.,evidencias/funcionais-inicial/F03-dominios
+F03-n1,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F03-n1
+F03-n2,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F03-n2
+F03-n3,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F03-n3
+F03-n4,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F03-n4
+F04-hash,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F04-hash
+F07-espaco,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F07-espaco
+F08-cas,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F08-cas
+F08-quorum,falhou,instrumentação de teste,"_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.INVALID_ARGUMENT
+	details = ""Modo de criptografia inválido""
+	debug_error_string = ""INVALID_ARGUMENT:Modo de criptografia inválido""
+>",evidencias/funcionais-inicial/F08-quorum
+F09,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F09
+F11-F12,passou,,Detalhes na evidência,evidencias/funcionais-inicial/F11-F12
+F08-quorum,passou,,Detalhes na evidência,evidencias/funcionais-reteste/F08-quorum

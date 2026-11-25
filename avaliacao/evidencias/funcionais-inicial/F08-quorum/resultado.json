@@ -1,0 +1,6 @@
+{
+  "id": "F08-quorum",
+  "estado": "falhou",
+  "categoria": "produto",
+  "observado": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"Modo de criptografia inválido\"\n\tdebug_error_string = \"INVALID_ARGUMENT:Modo de criptografia inválido\"\n>"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "F05-n-menos-1",
+  "estado": "passou",
+  "observado": {
+    "hashes": {
+      "/arquivo": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+      "/carga-0": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-1": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-7": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-8": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-9": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-10": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-11": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-12": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-13": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-14": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-15": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-16": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-17": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-18": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-19": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-20": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-21": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-22": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-23": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-24": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-25": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-26": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-27": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-28": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033",
+      "/carga-29": "c75b744e39c660c4472ff27392d251cc29f021f76b409d8818ee6697c7bc1033"
+    },
+    "janela": {
+      "minimo": 1,
+      "primeiro_deficit_s": 0.0021702459998778068,
+      "primeiro_dead_s": 28.45248018500024,
+      "restaurado_s": 17.01999984500071
+    },
+    "replicas": {
+      "file": {
+        "file_id": "6d8d2fb7-e11c-455b-ae30-c424ddfd2b10",
+        "path": "/arquivo",
+        "version": "1",
+        "plaintext_size_bytes": "60000",
+        "plaintext_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+        "encryption": "ENCRYPTION_NONE",
+        "state": "FILE_COMMITTED",
+        "replication_state": "REPLICATION_HEALTHY",
+        "desired_replica_count": 3,
+        "created_at_unix_ms": "1795632322460",
+        "updated_at_unix_ms": "1795632322460"
+      },
+      "chunks": [
+        {
+          "manifest": {
+            "block_id": "10d125f2-10fa-4f78-ae31-17bc8a2bbe36",
+            "stored_size_bytes": "60000",
+            "storage_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+            "index": 0,
+            "nonce": ""
+          },
+          "replicas": [
+            {
+              "node": {
+                "node_id": "no-03",
+                "machine_id": "maquina-3",
+                "disk_id": "disco-3",
+                "grpc_target": "storage-3:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-04",
+                "machine_id": "maquina-4",
+                "disk_id": "disco-4",
+                "grpc_target": "storage-4:50052"
+              },
+              "healthy": true
+            },
+            {
+              "node": {
+                "node_id": "no-05",
+                "machine_id": "maquina-5",
+                "disk_id": "disco-5",
+                "grpc_target": "storage-5:50052"
+              },
+              "healthy": true
+            }
+          ]
+        }
+      ],
+      "is_directory": false
+    }
+  }
+}

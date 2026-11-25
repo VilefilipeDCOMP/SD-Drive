@@ -1,0 +1,44 @@
+client:
+  central_target: controller:50051
+  encryption_algorithm: AES-256-GCM
+  encryption_enabled: false
+  grpc_frame_size_bytes: 262144
+  lease_renew_interval_seconds: 180
+  logical_chunk_size_bytes: 4194304
+  upload_retry_backoff_initial_seconds: 1.0
+  upload_retry_backoff_jitter_fraction: 0.2
+  upload_retry_backoff_max_seconds: 4.0
+  upload_retry_max_attempts: 3
+  upload_rpc_deadline_seconds: 45
+cluster:
+  max_disk_usage_fraction: 0.9
+  reject_when_insufficient_distinct_nodes: true
+  replication_factor: 3
+  write_quorum: 1
+controller:
+  dead_timeout_seconds: 30
+  grpc_bind: 0.0.0.0:50051
+  heartbeat_interval_seconds: 3
+  max_concurrent_recoveries: 2
+  metadata_db_path: /data/metadata.db
+  placement_eligible_node_states:
+  - ALIVE
+  suspect_timeout_seconds: 10
+  upload_lease_seconds: 900
+  upload_max_lifetime_seconds: 14400
+observability:
+  log_file: ''
+  log_format: json
+  log_level: INFO
+  metrics_port: 9100
+  strict_events: false
+storage:
+  advertise_addr: ''
+  block_directory: /data/blocks
+  capacity_bytes: 0
+  central_target: controller:50051
+  disk_id: ''
+  grpc_bind: 0.0.0.0:50052
+  machine_id: ''
+  node_id_file: /data/node_id
+  scrub_interval_seconds: 60

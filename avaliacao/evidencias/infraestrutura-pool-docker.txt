@@ -1,0 +1,7 @@
+Pré-teste inicial do ambiente descartável sdparte2-prova-75a80d88.
+Trecho do stderr do comando docker compose up:
+
+Network sdparte2-prova-75a80d88_default failed to create network sdparte2-prova-75a80d88_default: Error response from daemon: all predefined address pools have been fully subnetted
+failed to create network sdparte2-prova-75a80d88_default: Error response from daemon: all predefined address pools have been fully subnetted
+
+O reteste com sub-rede explícita registrou cinco nós, obteve duas réplicas com N=2 e verificou os bytes baixados. O inventário do ambiente corrigido está em pre-teste/ambiente.json.
