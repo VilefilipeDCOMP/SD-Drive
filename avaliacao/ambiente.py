@@ -84,10 +84,12 @@ class Ambiente:
 
         central = {"DCOMP_CONFIG": "/avaliado/central.yaml"}
         servicos = {"central": servico("central", ["central:/data", f"{self.pasta / 'central.yaml'}:/avaliado/central.yaml:ro"], central, 50051)}
+        uuid_fixos = os.environ.get("SD_PARTE2_UUID_FIXOS") == "1"
         for indice, no in enumerate(self.servicos, 1):
             maquina, disco = (dominios or {}).get(no, (f"maquina-{indice}", f"disco-{indice}"))
+            node_id = f"00000000-0000-4000-8000-{indice:012x}" if uuid_fixos else f"no-{indice:02}"
             variaveis = {
-                "DCOMP_NODE_ID": f"no-{indice:02}", "DCOMP_CONTROLLER_TARGET": "central:50051",
+                "DCOMP_NODE_ID": node_id, "DCOMP_CONTROLLER_TARGET": "central:50051",
                 "DCOMP_STORAGE_ADVERTISE": f"{no}:50052", "DCOMP_MACHINE_ID": maquina, "DCOMP_DISK_ID": disco,
                 "DCOMP_STORAGE_CAPACITY_BYTES": str(capacidade), "DCOMP_STORAGE_SCRUB_INTERVAL_SECONDS": str(scrub),
                 "DCOMP_STORAGE_VERIFY_ON_READ": str(int(verificar_leitura)),
