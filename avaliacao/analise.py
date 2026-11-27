@@ -83,7 +83,8 @@ def medidas_operacoes(operacoes, inicio=None, fim=None):
 def eventos_fault(pasta):
     eventos = jsonl(pasta / "eventos.jsonl")
     inicio = next((e["unix_ns"] / 1e9 for e in eventos if e["evento"] in
-                   ("falha_injetada", "corrupcao_injetada", "inicio_entrada", "entrada_solicitada", "drain_solicitado")), None)
+                   ("falha_injetada", "corrupcao_injetada", "inicio_entrada", "entrada_solicitada", "drain_solicitado",
+                    "erro_disco_injetado")), None)
     if inicio is None:
         return [], {}
     linha = []
@@ -91,7 +92,7 @@ def eventos_fault(pasta):
         if e["evento"] not in ("estado_replicas", "carga_falha"):
             linha.append({"segundos": e["unix_ns"] / 1e9 - inicio, "evento": e["evento"], "fonte": "executor",
                           "detalhes": json.dumps(e, ensure_ascii=False, separators=(",", ":"))})
-    copiados = 0
+    copias = []
     for arquivo in pasta.glob("*.log.gz"):
         for instante, registro in log(arquivo):
             evento = registro.get("event")
@@ -99,7 +100,7 @@ def eventos_fault(pasta):
                     "recovery.completed", "storage.corruption_detected", "storage.block_copied", "storage.block_stored"):
                 continue
             if evento == "storage.block_copied":
-                copiados += registro.get("bytes", 0)
+                copias.append((instante - inicio, registro.get("bytes", 0)))
             if evento == "storage.block_stored" and (arquivo.name != "storage-6.log.gz" or not any(
                     e["evento"] == "inicio_entrada" for e in eventos)):
                 continue
@@ -112,9 +113,18 @@ def eventos_fault(pasta):
                "primeira_copia_s": tempo("recovery.started", "storage.block_copied"),
                "deteccao_corrupcao_s": tempo("storage.corruption_detected", "corrupcao_detectada_por_scrub"),
                "registro_novo_no_s": tempo("registro_confirmado"),
-               "primeira_gravacao_novo_no_s": tempo("storage.block_stored"), "bytes_copiados": copiados}
-    if numeros["restauracao_s"]:
-        numeros["vazao_recuperacao_MB_s"] = copiados / numeros["restauracao_s"] / 1e6
+               "primeira_gravacao_novo_no_s": tempo("storage.block_stored"),
+               "bytes_copiados": sum(quantidade for _, quantidade in copias)}
+    restauracao = numeros["restauracao_s"]
+    if restauracao:
+        ate_restauracao = sum(quantidade for instante, quantidade in copias if instante <= restauracao)
+        numeros["bytes_copiados_ate_restauracao"] = ate_restauracao
+        numeros["vazao_recuperacao_MB_s"] = ate_restauracao / restauracao / 1e6
+        alvo = next((e.get("minimo") for e in eventos if e["evento"] == "restaurado"), None)
+        deficit = next((e["unix_ns"] / 1e9 - inicio for e in eventos
+                        if e["evento"] == "estado_replicas" and alvo is not None and e["minimo"] < alvo), None)
+        if deficit is not None and 0 <= deficit <= restauracao:
+            numeros["janela_vulnerabilidade_observada_s"] = restauracao - deficit
     return linha, {k: v for k, v in numeros.items() if v is not None}
 
 def recursos(pasta):
@@ -226,15 +236,21 @@ def dados_por_rodada(evidencias, saida):
                 medidas = medidas_operacoes(itens, 0, 2 * 10 ** 9)
                 series.extend({**chaves, "tipo": tipo, "segundos": janela * 2, "evidencia": rel, **valores}
                               for tipo, valores in medidas.items() if tipo in ("put", "get"))
-            if origem["experimento"] == "E9" and resultado["estado"] == "completo":
+            if resultado["estado"] == "completo":
                 momento = {e["evento"]: e["unix_ns"] for e in jsonl(pasta / "eventos.jsonl")}
-                falha = momento["falha_injetada"]
-                restaurado = momento["restaurado"]
-                primeira_copia = falha + int(medidas_falha.get("primeira_copia_s", 0) * 1e9)
-                limites = [int(min(op["unix_ns"] for op in operacoes)), falha,
-                           min(primeira_copia, restaurado), restaurado,
-                           max(op["unix_ns"] + op["fim_ns"] - op["inicio_ns"] for op in operacoes)]
-                tipos = ["normal", "fora_sem_copia", "recuperacao", "apos_recuperacao"]
+                primeiro = min(op["unix_ns"] for op in operacoes)
+                ultimo = max(op["unix_ns"] + op["fim_ns"] - op["inicio_ns"] for op in operacoes)
+                if origem["experimento"] == "E8":
+                    limites = [primeiro, momento["inicio_entrada"], momento["registro_confirmado"], ultimo]
+                    tipos = ["normal", "entrada", "apos_registro"]
+                elif origem["experimento"] == "E7":
+                    limites = [primeiro, momento["falha_injetada"], momento["restaurado"], ultimo]
+                    tipos = ["normal", "ate_restauracao", "apos_recuperacao"]
+                else:
+                    falha, restaurado = momento["falha_injetada"], momento["restaurado"]
+                    primeira_copia = falha + int(medidas_falha["primeira_copia_s"] * 1e9) if "primeira_copia_s" in medidas_falha else restaurado
+                    limites = [primeiro, falha, min(primeira_copia, restaurado), restaurado, ultimo]
+                    tipos = ["normal", "fora_sem_copia", "recuperacao", "apos_recuperacao"]
                 for fase, de, ate in zip(tipos, limites, limites[1:]):
                     itens = [op for op in operacoes if de <= op["unix_ns"] < ate]
                     if ate <= de:
@@ -262,6 +278,9 @@ def graficos(saida, resumo, series):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    imagens = saida / "latex" / "imgs"
+    imagens.mkdir(parents=True, exist_ok=True)
+    complementares = saida / "graficos-complementares"
     def ordem(texto):
         return int("".join(caracter for caracter in texto if caracter.isdigit()) or 0)
     medidas = {"E4": ("latencia_ms", "listar_tudo", "Tempo de listagem completa (ms)"),
@@ -291,10 +310,12 @@ def graficos(saida, resumo, series):
         ax.set(title=f"{exp} · média por configuração", ylabel=eixo)
         ax.grid(axis="y", alpha=.25)
         if exp == "E2":
-            p95 = {r["nivel"]: r["media"] for r in resumo if r["experimento"] == exp
+            p95 = {r["nivel"]: r for r in resumo if r["experimento"] == exp
                    and r["metrica"] == "p95_ms" and r["tipo"] == "total"}
             p95_eixo = ax.twinx()
-            p95_eixo.plot(range(len(niveis)), [p95.get(nivel) for nivel in niveis],
+            niveis_p95 = [(i, p95[nivel]) for i, nivel in enumerate(niveis) if nivel in p95]
+            p95_eixo.errorbar([i for i, _ in niveis_p95], [r["media"] for _, r in niveis_p95],
+                          yerr=[r["ic95_sup"] - r["media"] if r["ic95_sup"] is not None else 0 for _, r in niveis_p95], capsize=4,
                           linestyle="--", marker="^", color="#752b65", label="p95 (leitura + escrita)")
             p95_eixo.set_ylabel("Latência p95 (ms)")
             handles, labels = ax.get_legend_handles_labels()
@@ -302,7 +323,7 @@ def graficos(saida, resumo, series):
             ax.legend(handles + p95_linhas, labels + p95_rotulos)
         else:
             ax.legend()
-        figura.savefig(saida / f"{exp}.png", dpi=160)
+        figura.savefig(imagens / f"{exp}.png", dpi=160)
         plt.close(figura)
     grupos = defaultdict(list)
     for linha in series:
@@ -321,7 +342,8 @@ def graficos(saida, resumo, series):
         primeira = min(op["unix_ns"] for op in operacoes) / 1e9
         inicio = next(e["unix_ns"] / 1e9 for e in ambiente if e["evento"] in ("inicio_entrada", "falha_injetada"))
         marcas = {"inicio_entrada": "Entrada", "registro_confirmado": "Registro",
-                  "falha_injetada": "Falha", "nodes_dead": "DEAD", "recovery.started": "1ª cópia", "restaurado": "N réplicas"}
+                  "falha_injetada": "Falha", "nodes_dead": "DEAD", "recovery.started": "Início da cópia",
+                  "restaurado": "N do arquivo de referência"}
         for nome, legenda in marcas.items():
             evento = next((e for e in eventos if e["evento"] == nome), None)
             if evento:
@@ -332,17 +354,36 @@ def graficos(saida, resumo, series):
         eixos[1].set(ylabel="p95 (ms)")
         eixos[2].set(ylabel="Sucesso (%)", xlabel="Tempo desde a primeira operação medida (s)", ylim=(-5, 105))
         eixos[0].legend(ncol=3, fontsize=8)
-        figura.suptitle(f"{exp} · rodada {itens[0]['rodada']}")
-        figura.savefig(saida / f"{exp}-linha-{itens[0]['rodada']}.png", dpi=160)
+        rodada = itens[0]["rodada"]
+        pasta_grafico = imagens if rodada == 1 else complementares
+        pasta_grafico.mkdir(exist_ok=True)
+        figura.suptitle(f"{exp} · rodada {rodada}")
+        figura.savefig(pasta_grafico / f"{exp}-linha-{rodada}.png", dpi=160)
         plt.close(figura)
 
 def checksums(evidencias, saida):
+    arquivos = [
+        arquivo for arquivo in evidencias.rglob("*")
+        if arquivo.is_file() and arquivo.suffix != ".tmp"
+    ]
+
+    for pasta, extensoes in (
+        (saida, {".csv", ".zip"}),
+        (saida / "graficos-complementares", {".png"}),
+        (saida / "latex" / "imgs", {".png", ".jpg"}),
+    ):
+        if pasta.exists():
+            arquivos.extend(
+                arquivo for arquivo in pasta.iterdir()
+                if arquivo.is_file() and arquivo.suffix in extensoes
+            )
+
     linhas = []
-    for arquivo in sorted(evidencias.rglob("*")):
-        if arquivo.is_file() and arquivo.suffix != ".tmp":
-            with arquivo.open("rb") as fonte:
-                digest = hashlib.file_digest(fonte, "sha256").hexdigest()
-            linhas.append(f"{digest}  {arquivo.relative_to(saida.parent)}")
+    for arquivo in sorted(set(arquivos)):
+        with arquivo.open("rb") as fonte:
+            digest = hashlib.file_digest(fonte, "sha256").hexdigest()
+        linhas.append(f"{digest}  {arquivo.relative_to(saida.parent).as_posix()}")
+
     (saida / "SHA256SUMS").write_text("\n".join(linhas) + "\n")
 
 def lacunas(evidencias, cobertura):
@@ -373,6 +414,9 @@ def lacunas(evidencias, cobertura):
                               "evidencia": limite["evidencia"] if conferido else ""})
     return faltantes
 
+def numero_pt(valor, formato):
+    return format(valor, formato).replace(".", ",")
+
 def interpretacao(indice):
     notas = []
     def media(exp, nivel, tipo, metrica):
@@ -386,10 +430,12 @@ def interpretacao(indice):
             valor = media("E1", f"nos-{nos}", "total", "vazao_MB_s")
             if valor is not None:
                 ganho = valor / base
-                ganhos.append(f"{nos} nós com {ganho:.2f}× e eficiência de {100 * ganho / (nos / 3):.1f}%")
+                ganhos.append(f"{nos} nós com {numero_pt(ganho, '.2f')}× e eficiência de {numero_pt(100 * ganho / (nos / 3), '.1f')}%")
         if ganhos:
-            notas.append(f"**E1.** A base de três nós registrou {base:.2f} MB/s. A expansão produziu "
-                         f"{', '.join(ganhos)}. A eficiência usa a razão de escala em relação aos três nós.")
+            notas.append(f"**E1.** A base de três nós registrou {numero_pt(base, '.2f')} MB/s. As razões observadas foram "
+                         f"{', '.join(ganhos)}. A eficiência usa a razão de escala em relação aos três nós. "
+                         "O crescimento ficou distante do linear neste host. As rodadas não demonstram aumento de vazão entre 3 e 12 nós "
+                         "nem localizam um ponto de saturação. A concentração de dados observada limita o uso dos nós adicionais.")
     limites = []
     anterior = None
     for clientes in (1, 2, 4, 8, 16, 32):
@@ -404,18 +450,20 @@ def interpretacao(indice):
     if limites:
         menor, maior, vazao, p95 = limites[0]
         notas.append(f"**E2.** A primeira transição que atende ao critério de saturação observado foi de {menor} para "
-                     f"{maior} clientes, com variação de {100 * (vazao - 1):+.1f}% na vazão e "
-                     f"{100 * (p95 - 1):+.1f}% no p95. O critério usa ganho inferior a 10% e aumento de p95 de pelo menos 25%.")
+                     f"{maior} clientes, com variação de {numero_pt(100 * (vazao - 1), '+.1f')}% na vazão e "
+                     f"{numero_pt(100 * (p95 - 1), '+.1f')}% no p95. O critério usa ganho inferior a 10% e aumento de p95 de pelo menos 25%. "
+                     "A transição é candidata a ponto de saturação, com incerteza na vazão e no p95.")
     comparacoes = []
     for nivel, tipo, nome in (("cifrado", "put", "cifra na escrita"), ("cifrado", "get", "cifra na leitura"),
                               ("leitura-servidor-off", "get", "leitura sem a verificação adicional no storage")):
         original = media("E6", "padrao", tipo, "vazao_MB_s")
         alternativa = media("E6", nivel, tipo, "vazao_MB_s")
         if original and alternativa is not None:
-            comparacoes.append(f"{nome} {100 * (alternativa / original - 1):+.1f}%")
+            comparacoes.append(f"{nome} {numero_pt(100 * (alternativa / original - 1), '+.1f')}%")
     if comparacoes:
         notas.append(f"**E6.** Variação observada na vazão em relação à configuração padrão, com "
-                     f"{', '.join(comparacoes)}. Consulte a CPU e os ICs por componente antes de atribuir efeito causal.")
+                     f"{', '.join(comparacoes)}. A dispersão das rodadas e a cobertura limitada de CPU do gerador "
+                     "impedem quantificar com confiança o efeito isolado de cada recurso.")
     tempo = media("E7", "volume-1gb", "falha", "restauracao_s")
     if tempo is not None:
         comparacoes = []
@@ -423,14 +471,82 @@ def interpretacao(indice):
                                  ("copias-1", "uma cópia por vez")):
             alternativa = media("E7", nivel, "falha", "restauracao_s")
             if alternativa is not None:
-                comparacoes.append(f"{alternativa:.1f} s com {descricao}")
+                comparacoes.append(f"{numero_pt(alternativa, '.1f')} s com {descricao}")
         if comparacoes:
             notas.append(f"**E7.** O perfil de 1 GB, cinco nós e duas cópias simultâneas restaurou N em "
-                         f"{tempo:.1f} s em média. As séries comparáveis registraram {', '.join(comparacoes)}. "
-                         f"A variação entre rodadas aparece nos intervalos da tabela.")
+                         f"{numero_pt(tempo, '.1f')} s em média. As séries comparáveis registraram {', '.join(comparacoes)}. "
+                         "A média aumentou de 500 MB para 1 GB, com incerteza na magnitude da diferença. "
+                         "A média com oito nós não diminuiu, e a dispersão impede concluir o efeito da adição de nós ou de variar a concorrência.")
     return notas
 
-def relatorio(saida, evidencias, resumo, funcionais, cobertura):
+def formatar_estimativa(media, superior, n):
+    valor = numero_pt(media, ".2f")
+    if superior is None:
+        return f"{valor} (n={n}, sem IC)"
+    margem = numero_pt(superior - media, ".2f")
+    return f"{valor} ± {margem}"
+
+def tabela_fases(fases):
+    tabela = ["| Experimento | Fase | Operação | Rodadas com tentativas | Vazão (MB/s) | p95 (ms) | Sucesso (%) |",
+              "|---|---|---|---:|---:|---:|---:|"]
+    cenarios = (
+        ("E7", "volume-1gb", (("normal", "Antes da falha"), ("ate_restauracao", "Falha até N"))),
+        ("E8", "entrada", (("normal", "Antes da entrada"), ("entrada", "Entrada até registro"), ("apos_registro", "Após registro"))),
+        ("E9", "queda", (("normal", "Normal"), ("fora_sem_copia", "Falha até início de cópia"),
+                         ("recuperacao", "Cópia até N do arquivo"), ("apos_recuperacao", "Após N do arquivo"))),
+    )
+    for exp, nivel, etapas in cenarios:
+        for fase, rotulo in etapas:
+            for tipo, operacao in (("get", "Leitura"), ("put", "Escrita")):
+                grupo = [r for r in fases if (r["experimento"], r["nivel"], r["fase"], r["tipo"]) == (exp, nivel, fase, tipo)]
+                celulas = []
+                for metrica in ("vazao_MB_s", "p95_ms", "disponibilidade_pct"):
+                    valores = [r[metrica] for r in grupo if metrica in r]
+                    if not valores:
+                        celulas.append("-")
+                        continue
+                    media, _, superior = estimativa(valores)
+                    celulas.append(formatar_estimativa(media, superior, len(valores)))
+                tabela.append(f"| {exp} | {rotulo} | {operacao} | {len(grupo)} | {' | '.join(celulas)} |")
+    return tabela
+
+def tabela_trafego_e1(indice):
+    tabela = ["| Nós em E1 | Rodadas | Storage 1 | Storage 2 | Storage 3 | Nós adicionais |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for nos in (3, 5, 8, 12):
+        nivel = f"nos-{nos}"
+        base = indice.get(("E1", nivel, "trafego_storage-1", "entrada_bytes"))
+        if not base:
+            continue
+        celulas = []
+        for grupo in ((1,), (2,), (3,), range(4, nos + 1)):
+            medidas = []
+            for metrica in ("entrada_bytes", "leitura_bytes", "transferencia_copia_bytes"):
+                dados = [indice.get(("E1", nivel, f"trafego_storage-{no}", metrica)) for no in grupo]
+                if dados and all(d and d["n"] == base["n"] for d in dados):
+                    total = sum(d["media"] * d["n"] for d in dados) / 1e6
+                    medidas.append(numero_pt(total, ".2f").removesuffix(",00"))
+                else:
+                    medidas.append("-")
+            celulas.append(" / ".join(medidas) if grupo else "-")
+        tabela.append(f"| {nos} | {base['n']} | {' | '.join(celulas)} |")
+    return tabela
+
+def resumo_integridade(linhas):
+    totais = defaultdict(int)
+    for linha in linhas:
+        if (linha["tipo"] == "get" and linha["metrica"] in ("sucessos", "tentativas")
+                and linha["estado"] == "completo" and not linha["piloto"]):
+            totais[linha["metrica"]] += linha["valor"]
+    if not totais["tentativas"]:
+        return []
+    entregues = f"{totais['sucessos']:,}".replace(",", ".")
+    tentativas = f"{totais['tentativas']:,}".replace(",", ".")
+    return [f"Na fase de medição da campanha, **{entregues}/{tentativas} operações de leitura** concluíram com sucesso e verificação de SHA-256. "
+            "A contagem é por operação, com leituras repetidas do mesmo arquivo, e usa apenas rodadas completas. "
+            "Aquecimentos, pilotos e testes funcionais ficam fora desse total."]
+
+def relatorio(saida, evidencias, resumo, funcionais, cobertura, fases, linhas):
     modelo = Path(__file__).with_name("relatorio_modelo.md")
     if not modelo.exists():
         return
@@ -450,10 +566,8 @@ def relatorio(saida, evidencias, resumo, funcionais, cobertura):
                "E9": ("falha", "restauracao_s", "s até N")}
     def formatar(dado):
         if not dado:
-            return "—"
-        if dado["ic95_sup"] is None:
-            return f"{dado['media']:.2f} (n={dado['n']})"
-        return f"{dado['media']:.2f} ± {dado['ic95_sup'] - dado['media']:.2f}"
+            return "-"
+        return formatar_estimativa(dado["media"], dado["ic95_sup"], dado["n"])
     for (exp, nivel), rodadas in sorted(grupos.items()):
         leitura, escrita = (formatar(indice.get((exp, nivel, tipo, "vazao_MB_s"))) for tipo in ("get", "put"))
         completas = sum(r["estado"] == "completo" for r in rodadas)
@@ -464,18 +578,60 @@ def relatorio(saida, evidencias, resumo, funcionais, cobertura):
             if valor:
                 especifica = f"{formatar(valor)} {unidade}"
         campanha.append(f"| {exp} | {nivel} | {completas}/{len(rodadas)} | {leitura} | {escrita} | {especifica} |")
-    imagens = [f"![{arquivo.stem}]({arquivo.name})" for arquivo in sorted(saida.glob("E*.png"))
-               if "-linha-" not in arquivo.stem or arquivo.stem.endswith("-1")]
+    complementares = ["| Cenário | Medida | Média e margem do IC de 95% | Rodadas |",
+                      "|---|---|---:|---:|"]
+    for exp, nivel, tipo, metrica, rotulo in (
+        ("E2", "clientes-8", "total", "latencia_ms", "Latência média (ms)"),
+        ("E2", "clientes-8", "total", "p95_ms", "Latência p95 (ms)"),
+        ("E2", "clientes-16", "total", "latencia_ms", "Latência média (ms)"),
+        ("E2", "clientes-16", "total", "p95_ms", "Latência p95 (ms)"),
+        ("E3", "bytes-1000", "get", "operacoes_s", "Leituras (operações/s)"),
+        ("E3", "bytes-1000", "get", "latencia_ms", "Latência de leitura (ms)"),
+        ("E3", "bytes-1000", "put", "operacoes_s", "Escritas (operações/s)"),
+        ("E3", "bytes-1000", "put", "latencia_ms", "Latência de escrita (ms)"),
+        ("E3", "bytes-100000000", "get", "latencia_ms", "Latência de leitura (ms)"),
+        ("E3", "bytes-100000000", "put", "latencia_ms", "Latência de escrita (ms)"),
+        ("E4", "arquivos-1000", "stat", "latencia_ms", "Consulta de metadados (ms)"),
+        ("E4", "arquivos-1000", "reinicio", "latencia_ms", "Reinício até consulta válida (ms)"),
+        ("E4", "arquivos-1000", "recurso_central", "memoria_pico_MiB", "Pico amostrado de memória do central (MiB)"),
+        *(("E5", f"replicas-{n}", "put", "latencia_ms", "Tempo por escrita (ms)") for n in range(1, 5)),
+        *(("E6", nivel, tipo, "cpu_media_pct", rotulo) for nivel in ("padrao", "cifrado", "leitura-servidor-off")
+          for tipo, rotulo in (("recurso_central", "CPU do central (%)"), ("recurso_storage-1", "CPU do storage-1 (%)"),
+                              ("recurso_gerador", "CPU do gerador (%)"))),
+        *(("E7", nivel, "falha", "vazao_recuperacao_MB_s", "Vazão de re-replicação (MB/s)")
+          for nivel in ("volume-500mb", "volume-1gb", "nos-8", "copias-1")),
+        ("E7", "volume-1gb", "falha", "janela_vulnerabilidade_observada_s", "Janela observada abaixo de N (s)"),
+        ("E9", "queda", "falha", "janela_vulnerabilidade_observada_s", "Janela observada abaixo de N (s)"),
+        ("E9", "queda", "falha", "vazao_recuperacao_MB_s", "Vazão de re-replicação até N (MB/s)"),
+    ):
+        dado = indice.get((exp, nivel, tipo, metrica))
+        if dado:
+            complementares.append(f"| {exp} / {nivel} | {rotulo} | {formatar(dado)} | {dado['n']} |")
+    recursos_e1 = ["| E1 | Componente | CPU (%) | Memória (MiB) | Disco (MB) | Rede (MB) |",
+                   "|---|---|---:|---:|---:|---:|"]
+    for nivel in ("nos-3", "nos-12"):
+        for tipo, rotulo in (("recurso_central", "Central"), ("recurso_storage-1", "Storage-1"), ("recurso_gerador", "Gerador")):
+            valores = [indice.get(("E1", nivel, tipo, metrica))
+                       for metrica in ("cpu_media_pct", "memoria_pico_MiB", "disco_MB", "rede_MB")]
+            if any(valores):
+                celulas = [f"{formatar(dado)} (n={dado['n']})" if dado and dado["ic95_sup"] is not None else formatar(dado)
+                           for dado in valores]
+                recursos_e1.append(f"| {nivel} | {rotulo} | {' | '.join(celulas)} |")
+    imagens = [f"![{arquivo.stem}]({arquivo.relative_to(saida).as_posix()})"
+               for arquivo in sorted((saida / "latex" / "imgs").glob("E*.png"))]
     pendencias = lacunas(evidencias, cobertura)
     limites = []
     for linha in pendencias:
         link = f" [Evidência](../{evidencias.name}/{linha['evidencia']})" if linha.get("evidencia") else ""
         limites.append(f"- **{linha['experimento']} · {linha['nivel']}** ({linha['estado']}). {linha['motivo']}{link}")
     texto = modelo.read_text()
-    for marcador, linhas in (("@FUNCIONAIS@", tabela), ("@CAMPANHA@", campanha), ("@FIGURAS@", imagens),
+    for marcador, conteudo in (("@FUNCIONAIS@", tabela), ("@CAMPANHA@", campanha), ("@COMPLEMENTARES@", complementares),
+                             ("@RECURSOS@", recursos_e1), ("@TRAFEGO_E1@", tabela_trafego_e1(indice)),
+                             ("@INTEGRIDADE@", resumo_integridade(linhas)),
+                             ("@FASES@", tabela_fases(fases)), ("@FIGURAS@", imagens),
                              ("@LIMITES@", limites), ("@INTERPRETACAO@", interpretacao(indice))):
-        texto = texto.replace(marcador, "\n".join(linhas if marcador != "@FIGURAS@" else
-                                                  [linha + "\n" for linha in linhas]))
+        separador = "\n\n" if marcador in ("@FIGURAS@", "@INTERPRETACAO@") else "\n"
+        texto = texto.replace(marcador, separador.join(conteudo))
     (saida / "RELATORIO.md").write_text(texto)
 
 def executar(acao, evidencias):
@@ -507,10 +663,12 @@ def executar(acao, evidencias):
     colunas = campos + ["tipo", "segundos", "evidencia", "tentativas", "sucessos", "disponibilidade_pct",
                         "vazao_MB_s", "operacoes_s", "latencia_ms", "p50_ms", "p95_ms", "p99_ms"]
     csv_pronto(saida / "series-temporais.csv", series, colunas)
-    csv_pronto(saida / "fases-e9.csv", fases, ["fase", *colunas])
+    for experimento in ("E7", "E8", "E9"):
+        csv_pronto(saida / f"fases-{experimento.lower()}.csv", (f for f in fases if f["experimento"] == experimento),
+                   ["fase", *colunas])
     graficos(saida, resumo, series)
     checksums(evidencias, saida)
-    relatorio(saida, evidencias, resumo, funcionais, cobertura)
+    relatorio(saida, evidencias, resumo, funcionais, cobertura, fases, linhas)
     print(f"{len(cobertura)} rodadas e {len(funcionais)} casos processados")
     return 0
 

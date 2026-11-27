@@ -15788,7 +15788,9 @@ E7,copias-1,1,falha,deteccao_s,30.205591440200806,completo,evidencias/campanha/E
 E7,copias-1,1,falha,restauracao_s,88.4502522945404,completo,evidencias/campanha/E7/copias-1/rodada-1,False
 E7,copias-1,1,falha,primeira_copia_s,11.828699588775635,completo,evidencias/campanha/E7/copias-1/rodada-1,False
 E7,copias-1,1,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/copias-1/rodada-1,False
+E7,copias-1,1,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/copias-1/rodada-1,False
 E7,copias-1,1,falha,vazao_recuperacao_MB_s,11.384930781731157,completo,evidencias/campanha/E7/copias-1/rodada-1,False
+E7,copias-1,1,falha,janela_vulnerabilidade_observada_s,88.10846996307373,completo,evidencias/campanha/E7/copias-1/rodada-1,False
 E7,copias-1,1,falha,replicas_minimas,2,completo,evidencias/campanha/E7/copias-1/rodada-1,False
 E7,copias-1,1,recurso_central,cpu_media_pct,52.83258620689655,completo,evidencias/campanha/E7/copias-1/rodada-1,False
 E7,copias-1,1,recurso_central,memoria_pico_MiB,39.41,completo,evidencias/campanha/E7/copias-1/rodada-1,False
@@ -15880,7 +15882,9 @@ E7,copias-1,2,falha,deteccao_s,28.736709356307983,completo,evidencias/campanha/E
 E7,copias-1,2,falha,restauracao_s,161.53959274291992,completo,evidencias/campanha/E7/copias-1/rodada-2,False
 E7,copias-1,2,falha,primeira_copia_s,12.450413465499878,completo,evidencias/campanha/E7/copias-1/rodada-2,False
 E7,copias-1,2,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/copias-1/rodada-2,False
+E7,copias-1,2,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/copias-1/rodada-2,False
 E7,copias-1,2,falha,vazao_recuperacao_MB_s,6.233765870653005,completo,evidencias/campanha/E7/copias-1/rodada-2,False
+E7,copias-1,2,falha,janela_vulnerabilidade_observada_s,160.6986653804779,completo,evidencias/campanha/E7/copias-1/rodada-2,False
 E7,copias-1,2,falha,replicas_minimas,2,completo,evidencias/campanha/E7/copias-1/rodada-2,False
 E7,copias-1,2,recurso_central,cpu_media_pct,67.45705882352941,completo,evidencias/campanha/E7/copias-1/rodada-2,False
 E7,copias-1,2,recurso_central,memoria_pico_MiB,43.97,completo,evidencias/campanha/E7/copias-1/rodada-2,False
@@ -15972,7 +15976,9 @@ E7,copias-1,3,falha,deteccao_s,28.37723445892334,completo,evidencias/campanha/E7
 E7,copias-1,3,falha,restauracao_s,171.74902176856995,completo,evidencias/campanha/E7/copias-1/rodada-3,False
 E7,copias-1,3,falha,primeira_copia_s,12.059610605239868,completo,evidencias/campanha/E7/copias-1/rodada-3,False
 E7,copias-1,3,falha,bytes_copiados,1006000000,completo,evidencias/campanha/E7/copias-1/rodada-3,False
+E7,copias-1,3,falha,bytes_copiados_ate_restauracao,1006000000,completo,evidencias/campanha/E7/copias-1/rodada-3,False
 E7,copias-1,3,falha,vazao_recuperacao_MB_s,5.857384162313162,completo,evidencias/campanha/E7/copias-1/rodada-3,False
+E7,copias-1,3,falha,janela_vulnerabilidade_observada_s,171.2907156944275,completo,evidencias/campanha/E7/copias-1/rodada-3,False
 E7,copias-1,3,falha,replicas_minimas,2,completo,evidencias/campanha/E7/copias-1/rodada-3,False
 E7,copias-1,3,recurso_central,cpu_media_pct,67.38523364485981,completo,evidencias/campanha/E7/copias-1/rodada-3,False
 E7,copias-1,3,recurso_central,memoria_pico_MiB,45.53,completo,evidencias/campanha/E7/copias-1/rodada-3,False
@@ -16064,7 +16070,9 @@ E7,nos-8,1,falha,deteccao_s,29.85223889350891,completo,evidencias/campanha/E7/no
 E7,nos-8,1,falha,restauracao_s,68.16365361213684,completo,evidencias/campanha/E7/nos-8/rodada-1,False
 E7,nos-8,1,falha,primeira_copia_s,11.48723292350769,completo,evidencias/campanha/E7/nos-8/rodada-1,False
 E7,nos-8,1,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/nos-8/rodada-1,False
+E7,nos-8,1,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/nos-8/rodada-1,False
 E7,nos-8,1,falha,vazao_recuperacao_MB_s,14.773269134457005,completo,evidencias/campanha/E7/nos-8/rodada-1,False
+E7,nos-8,1,falha,janela_vulnerabilidade_observada_s,67.80650925636292,completo,evidencias/campanha/E7/nos-8/rodada-1,False
 E7,nos-8,1,falha,replicas_minimas,2,completo,evidencias/campanha/E7/nos-8/rodada-1,False
 E7,nos-8,1,recurso_central,cpu_media_pct,52.079574468085106,completo,evidencias/campanha/E7/nos-8/rodada-1,False
 E7,nos-8,1,recurso_central,memoria_pico_MiB,38.01,completo,evidencias/campanha/E7/nos-8/rodada-1,False
@@ -16177,7 +16185,9 @@ E7,nos-8,2,falha,deteccao_s,29.6037495136261,completo,evidencias/campanha/E7/nos
 E7,nos-8,2,falha,restauracao_s,126.9699809551239,completo,evidencias/campanha/E7/nos-8/rodada-2,False
 E7,nos-8,2,falha,primeira_copia_s,12.33167839050293,completo,evidencias/campanha/E7/nos-8/rodada-2,False
 E7,nos-8,2,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/nos-8/rodada-2,False
+E7,nos-8,2,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/nos-8/rodada-2,False
 E7,nos-8,2,falha,vazao_recuperacao_MB_s,7.931008514177164,completo,evidencias/campanha/E7/nos-8/rodada-2,False
+E7,nos-8,2,falha,janela_vulnerabilidade_observada_s,126.40245413780212,completo,evidencias/campanha/E7/nos-8/rodada-2,False
 E7,nos-8,2,falha,replicas_minimas,2,completo,evidencias/campanha/E7/nos-8/rodada-2,False
 E7,nos-8,2,recurso_central,cpu_media_pct,63.374939759036145,completo,evidencias/campanha/E7/nos-8/rodada-2,False
 E7,nos-8,2,recurso_central,memoria_pico_MiB,42.04,completo,evidencias/campanha/E7/nos-8/rodada-2,False
@@ -16290,7 +16300,9 @@ E7,nos-8,3,falha,deteccao_s,29.151872158050537,completo,evidencias/campanha/E7/n
 E7,nos-8,3,falha,restauracao_s,165.91051721572876,completo,evidencias/campanha/E7/nos-8/rodada-3,False
 E7,nos-8,3,falha,primeira_copia_s,10.386189222335815,completo,evidencias/campanha/E7/nos-8/rodada-3,False
 E7,nos-8,3,falha,bytes_copiados,1006000000,completo,evidencias/campanha/E7/nos-8/rodada-3,False
+E7,nos-8,3,falha,bytes_copiados_ate_restauracao,1006000000,completo,evidencias/campanha/E7/nos-8/rodada-3,False
 E7,nos-8,3,falha,vazao_recuperacao_MB_s,6.063509516349265,completo,evidencias/campanha/E7/nos-8/rodada-3,False
+E7,nos-8,3,falha,janela_vulnerabilidade_observada_s,165.30592346191406,completo,evidencias/campanha/E7/nos-8/rodada-3,False
 E7,nos-8,3,falha,replicas_minimas,2,completo,evidencias/campanha/E7/nos-8/rodada-3,False
 E7,nos-8,3,recurso_central,cpu_media_pct,61.693773584905664,completo,evidencias/campanha/E7/nos-8/rodada-3,False
 E7,nos-8,3,recurso_central,memoria_pico_MiB,49.62,completo,evidencias/campanha/E7/nos-8/rodada-3,False
@@ -16403,7 +16415,9 @@ E7,volume-1gb,1,falha,deteccao_s,27.206352472305298,completo,evidencias/campanha
 E7,volume-1gb,1,falha,restauracao_s,78.37227869033813,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
 E7,volume-1gb,1,falha,primeira_copia_s,11.843789339065552,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
 E7,volume-1gb,1,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
+E7,volume-1gb,1,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
 E7,volume-1gb,1,falha,vazao_recuperacao_MB_s,12.848930984625623,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
+E7,volume-1gb,1,falha,janela_vulnerabilidade_observada_s,77.97698473930359,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
 E7,volume-1gb,1,falha,replicas_minimas,2,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
 E7,volume-1gb,1,recurso_central,cpu_media_pct,52.714807692307694,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
 E7,volume-1gb,1,recurso_central,memoria_pico_MiB,43.64,completo,evidencias/campanha/E7/volume-1gb/rodada-1,False
@@ -16495,7 +16509,9 @@ E7,volume-1gb,2,falha,deteccao_s,29.15233564376831,completo,evidencias/campanha/
 E7,volume-1gb,2,falha,restauracao_s,98.0974338054657,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
 E7,volume-1gb,2,falha,primeira_copia_s,10.783769607543945,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
 E7,volume-1gb,2,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
+E7,volume-1gb,2,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
 E7,volume-1gb,2,falha,vazao_recuperacao_MB_s,10.265304207620291,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
+E7,volume-1gb,2,falha,janela_vulnerabilidade_observada_s,97.68795824050903,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
 E7,volume-1gb,2,falha,replicas_minimas,2,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
 E7,volume-1gb,2,recurso_central,cpu_media_pct,58.87863636363637,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
 E7,volume-1gb,2,recurso_central,memoria_pico_MiB,40.06,completo,evidencias/campanha/E7/volume-1gb/rodada-2,False
@@ -16587,7 +16603,9 @@ E7,volume-1gb,3,falha,deteccao_s,30.1205472946167,completo,evidencias/campanha/E
 E7,volume-1gb,3,falha,restauracao_s,137.8964364528656,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
 E7,volume-1gb,3,falha,primeira_copia_s,12.400472164154053,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
 E7,volume-1gb,3,falha,bytes_copiados,1007000000,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
+E7,volume-1gb,3,falha,bytes_copiados_ate_restauracao,1007000000,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
 E7,volume-1gb,3,falha,vazao_recuperacao_MB_s,7.30258174832678,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
+E7,volume-1gb,3,falha,janela_vulnerabilidade_observada_s,137.3410930633545,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
 E7,volume-1gb,3,falha,replicas_minimas,2,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
 E7,volume-1gb,3,recurso_central,cpu_media_pct,62.073370786516854,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
 E7,volume-1gb,3,recurso_central,memoria_pico_MiB,38.59,completo,evidencias/campanha/E7/volume-1gb/rodada-3,False
@@ -16679,7 +16697,9 @@ E7,volume-500mb,1,falha,deteccao_s,27.43684959411621,completo,evidencias/campanh
 E7,volume-500mb,1,falha,restauracao_s,53.970648765563965,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
 E7,volume-500mb,1,falha,primeira_copia_s,12.054184675216675,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
 E7,volume-500mb,1,falha,bytes_copiados,507000000,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
+E7,volume-500mb,1,falha,bytes_copiados_ate_restauracao,507000000,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
 E7,volume-500mb,1,falha,vazao_recuperacao_MB_s,9.39399491383346,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
+E7,volume-500mb,1,falha,janela_vulnerabilidade_observada_s,53.5066180229187,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
 E7,volume-500mb,1,falha,replicas_minimas,2,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
 E7,volume-500mb,1,recurso_central,cpu_media_pct,35.825526315789475,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
 E7,volume-500mb,1,recurso_central,memoria_pico_MiB,32.92,completo,evidencias/campanha/E7/volume-500mb/rodada-1,False
@@ -16771,7 +16791,9 @@ E7,volume-500mb,2,falha,deteccao_s,29.372395753860474,completo,evidencias/campan
 E7,volume-500mb,2,falha,restauracao_s,46.45071029663086,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
 E7,volume-500mb,2,falha,primeira_copia_s,8.961962938308716,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
 E7,volume-500mb,2,falha,bytes_copiados,507000000,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
+E7,volume-500mb,2,falha,bytes_copiados_ate_restauracao,507000000,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
 E7,volume-500mb,2,falha,vazao_recuperacao_MB_s,10.914795419969574,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
+E7,volume-500mb,2,falha,janela_vulnerabilidade_observada_s,46.05608797073364,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
 E7,volume-500mb,2,falha,replicas_minimas,2,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
 E7,volume-500mb,2,recurso_central,cpu_media_pct,37.14588235294118,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
 E7,volume-500mb,2,recurso_central,memoria_pico_MiB,32.83,completo,evidencias/campanha/E7/volume-500mb/rodada-2,False
@@ -16863,7 +16885,9 @@ E7,volume-500mb,3,falha,deteccao_s,29.274515867233276,completo,evidencias/campan
 E7,volume-500mb,3,falha,restauracao_s,53.7547242641449,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
 E7,volume-500mb,3,falha,primeira_copia_s,13.895905017852783,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
 E7,volume-500mb,3,falha,bytes_copiados,507000000,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
+E7,volume-500mb,3,falha,bytes_copiados_ate_restauracao,507000000,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
 E7,volume-500mb,3,falha,vazao_recuperacao_MB_s,9.431729153862959,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
+E7,volume-500mb,3,falha,janela_vulnerabilidade_observada_s,53.27938175201416,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
 E7,volume-500mb,3,falha,replicas_minimas,2,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
 E7,volume-500mb,3,recurso_central,cpu_media_pct,35.9827027027027,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
 E7,volume-500mb,3,recurso_central,memoria_pico_MiB,33.52,completo,evidencias/campanha/E7/volume-500mb/rodada-3,False
@@ -17321,7 +17345,9 @@ E9,queda,1,falha,deteccao_s,29.3328218460083,completo,evidencias/campanha/E9/que
 E9,queda,1,falha,restauracao_s,10.096956968307495,completo,evidencias/campanha/E9/queda/rodada-1,False
 E9,queda,1,falha,primeira_copia_s,9.851577758789062,completo,evidencias/campanha/E9/queda/rodada-1,False
 E9,queda,1,falha,bytes_copiados,39000000,completo,evidencias/campanha/E9/queda/rodada-1,False
-E9,queda,1,falha,vazao_recuperacao_MB_s,3.862549887299102,completo,evidencias/campanha/E9/queda/rodada-1,False
+E9,queda,1,falha,bytes_copiados_ate_restauracao,2000000,completo,evidencias/campanha/E9/queda/rodada-1,False
+E9,queda,1,falha,vazao_recuperacao_MB_s,0.19807948139995396,completo,evidencias/campanha/E9/queda/rodada-1,False
+E9,queda,1,falha,janela_vulnerabilidade_observada_s,9.827392816543579,completo,evidencias/campanha/E9/queda/rodada-1,False
 E9,queda,1,falha,replicas_minimas,2,completo,evidencias/campanha/E9/queda/rodada-1,False
 E9,queda,1,recurso_central,cpu_media_pct,42.19380952380952,completo,evidencias/campanha/E9/queda/rodada-1,False
 E9,queda,1,recurso_central,memoria_pico_MiB,34.76,completo,evidencias/campanha/E9/queda/rodada-1,False
@@ -17431,7 +17457,9 @@ E9,queda,2,falha,deteccao_s,29.344906330108643,completo,evidencias/campanha/E9/q
 E9,queda,2,falha,restauracao_s,10.113789796829224,completo,evidencias/campanha/E9/queda/rodada-2,False
 E9,queda,2,falha,primeira_copia_s,9.87193512916565,completo,evidencias/campanha/E9/queda/rodada-2,False
 E9,queda,2,falha,bytes_copiados,39000000,completo,evidencias/campanha/E9/queda/rodada-2,False
-E9,queda,2,falha,vazao_recuperacao_MB_s,3.856121274364126,completo,evidencias/campanha/E9/queda/rodada-2,False
+E9,queda,2,falha,bytes_copiados_ate_restauracao,2000000,completo,evidencias/campanha/E9/queda/rodada-2,False
+E9,queda,2,falha,vazao_recuperacao_MB_s,0.19774980894175007,completo,evidencias/campanha/E9/queda/rodada-2,False
+E9,queda,2,falha,janela_vulnerabilidade_observada_s,9.835951566696167,completo,evidencias/campanha/E9/queda/rodada-2,False
 E9,queda,2,falha,replicas_minimas,2,completo,evidencias/campanha/E9/queda/rodada-2,False
 E9,queda,2,recurso_central,cpu_media_pct,41.10272727272727,completo,evidencias/campanha/E9/queda/rodada-2,False
 E9,queda,2,recurso_central,memoria_pico_MiB,32.93,completo,evidencias/campanha/E9/queda/rodada-2,False
@@ -17541,7 +17569,9 @@ E9,queda,3,falha,deteccao_s,29.11796283721924,completo,evidencias/campanha/E9/qu
 E9,queda,3,falha,restauracao_s,9.724764108657837,completo,evidencias/campanha/E9/queda/rodada-3,False
 E9,queda,3,falha,primeira_copia_s,9.652750015258789,completo,evidencias/campanha/E9/queda/rodada-3,False
 E9,queda,3,falha,bytes_copiados,39000000,completo,evidencias/campanha/E9/queda/rodada-3,False
-E9,queda,3,falha,vazao_recuperacao_MB_s,4.010380052846607,completo,evidencias/campanha/E9/queda/rodada-3,False
+E9,queda,3,falha,bytes_copiados_ate_restauracao,2000000,completo,evidencias/campanha/E9/queda/rodada-3,False
+E9,queda,3,falha,vazao_recuperacao_MB_s,0.2056605155305952,completo,evidencias/campanha/E9/queda/rodada-3,False
+E9,queda,3,falha,janela_vulnerabilidade_observada_s,9.438373327255249,completo,evidencias/campanha/E9/queda/rodada-3,False
 E9,queda,3,falha,replicas_minimas,2,completo,evidencias/campanha/E9/queda/rodada-3,False
 E9,queda,3,recurso_central,cpu_media_pct,40.56095238095238,completo,evidencias/campanha/E9/queda/rodada-3,False
 E9,queda,3,recurso_central,memoria_pico_MiB,33.62,completo,evidencias/campanha/E9/queda/rodada-3,False
@@ -18742,7 +18772,9 @@ E9,queda,1,falha,deteccao_s,29.341947078704834,completo,evidencias/piloto/E9/que
 E9,queda,1,falha,restauracao_s,10.08801794052124,completo,evidencias/piloto/E9/queda/rodada-1,True
 E9,queda,1,falha,primeira_copia_s,9.882663011550903,completo,evidencias/piloto/E9/queda/rodada-1,True
 E9,queda,1,falha,bytes_copiados,39000000,completo,evidencias/piloto/E9/queda/rodada-1,True
-E9,queda,1,falha,vazao_recuperacao_MB_s,3.8659725061893475,completo,evidencias/piloto/E9/queda/rodada-1,True
+E9,queda,1,falha,bytes_copiados_ate_restauracao,2000000,completo,evidencias/piloto/E9/queda/rodada-1,True
+E9,queda,1,falha,vazao_recuperacao_MB_s,0.19825500031740245,completo,evidencias/piloto/E9/queda/rodada-1,True
+E9,queda,1,falha,janela_vulnerabilidade_observada_s,9.831049919128418,completo,evidencias/piloto/E9/queda/rodada-1,True
 E9,queda,1,falha,replicas_minimas,2,completo,evidencias/piloto/E9/queda/rodada-1,True
 E9,queda,1,recurso_central,cpu_media_pct,34.89833333333333,completo,evidencias/piloto/E9/queda/rodada-1,True
 E9,queda,1,recurso_central,memoria_pico_MiB,32.69,completo,evidencias/piloto/E9/queda/rodada-1,True

@@ -3636,7 +3636,9 @@ E6,padrao,trafego_storage-5,entrada_bytes,3,0,0.0,0.0
 E6,padrao,trafego_storage-5,leitura_bytes,3,0,0.0,0.0
 E6,padrao,trafego_storage-5,transferencia_copia_bytes,3,0,0.0,0.0
 E7,copias-1,falha,bytes_copiados,3,1006666666.6666666,1005232433.3333333,1008100900.0
+E7,copias-1,falha,bytes_copiados_ate_restauracao,3,1006666666.6666666,1005232433.3333333,1008100900.0
 E7,copias-1,falha,deteccao_s,3,29.10651175181071,26.700219103596165,31.512804400025257
+E7,copias-1,falha,janela_vulnerabilidade_observada_s,3,140.0326170126597,27.553541048415383,252.51169297690402
 E7,copias-1,falha,primeira_copia_s,3,12.112907886505127,11.332221787390461,12.893593985619793
 E7,copias-1,falha,replicas_minimas,3,2,2.0,2.0
 E7,copias-1,falha,restauracao_s,3,140.57962226867676,27.71644345516593,253.4428010821876
@@ -3728,7 +3730,9 @@ E7,copias-1,trafego_storage-5,entrada_bytes,3,0,0.0,0.0
 E7,copias-1,trafego_storage-5,leitura_bytes,3,0,0.0,0.0
 E7,copias-1,trafego_storage-5,transferencia_copia_bytes,3,0,0.0,0.0
 E7,nos-8,falha,bytes_copiados,3,1006666666.6666666,1005232433.3333333,1008100900.0
+E7,nos-8,falha,bytes_copiados_ate_restauracao,3,1006666666.6666666,1005232433.3333333,1008100900.0
 E7,nos-8,falha,deteccao_s,3,29.535953521728516,28.65389787590052,30.418009167556512
+E7,nos-8,falha,janela_vulnerabilidade_observada_s,3,119.83829561869304,-2.084615754976909,241.761206992363
 E7,nos-8,falha,primeira_copia_s,3,11.401700178782145,8.978246131000123,13.825154226564166
 E7,nos-8,falha,replicas_minimas,3,2,2.0,2.0
 E7,nos-8,falha,restauracao_s,3,120.34805059432983,-1.8945719729614865,242.59067316162117
@@ -3841,7 +3845,9 @@ E7,nos-8,trafego_storage-8,entrada_bytes,3,0,0.0,0.0
 E7,nos-8,trafego_storage-8,leitura_bytes,3,0,0.0,0.0
 E7,nos-8,trafego_storage-8,transferencia_copia_bytes,3,0,0.0,0.0
 E7,volume-1gb,falha,bytes_copiados,3,1007000000,1007000000.0,1007000000.0
+E7,volume-1gb,falha,bytes_copiados_ate_restauracao,3,1007000000,1007000000.0,1007000000.0
 E7,volume-1gb,falha,deteccao_s,3,28.826411803563435,25.13945344905668,32.51337015807019
+E7,volume-1gb,falha,janela_vulnerabilidade_observada_s,3,104.33534534772237,29.226208509428645,179.4444821860161
 E7,volume-1gb,falha,primeira_copia_s,3,11.676010370254517,9.635749870524911,13.716270869984122
 E7,volume-1gb,falha,replicas_minimas,3,2,2.0,2.0
 E7,volume-1gb,falha,restauracao_s,3,104.78871631622314,29.466421163401606,180.11101146904468
@@ -3933,7 +3939,9 @@ E7,volume-1gb,trafego_storage-5,entrada_bytes,3,0,0.0,0.0
 E7,volume-1gb,trafego_storage-5,leitura_bytes,3,0,0.0,0.0
 E7,volume-1gb,trafego_storage-5,transferencia_copia_bytes,3,0,0.0,0.0
 E7,volume-500mb,falha,bytes_copiados,3,507000000,507000000.0,507000000.0
+E7,volume-500mb,falha,bytes_copiados_ate_restauracao,3,507000000,507000000.0,507000000.0
 E7,volume-500mb,falha,deteccao_s,3,28.694587071736652,25.98602370597836,31.403150437494944
+E7,volume-500mb,falha,janela_vulnerabilidade_observada_s,3,50.94736258188883,40.42073439069736,61.4739907730803
 E7,volume-500mb,falha,primeira_copia_s,3,11.637350877126059,5.443724736065785,17.83097701818633
 E7,volume-500mb,falha,replicas_minimas,3,2,2.0,2.0
 E7,volume-500mb,falha,restauracao_s,3,51.39202777544657,40.75814180821861,62.02591374267453
@@ -4141,11 +4149,13 @@ E8,entrada,trafego_storage-6,entrada_bytes,3,0,0.0,0.0
 E8,entrada,trafego_storage-6,leitura_bytes,3,0,0.0,0.0
 E8,entrada,trafego_storage-6,transferencia_copia_bytes,3,0,0.0,0.0
 E9,queda,falha,bytes_copiados,3,39000000,39000000.0,39000000.0
+E9,queda,falha,bytes_copiados_ate_restauracao,3,2000000,2000000.0,2000000.0
 E9,queda,falha,deteccao_s,3,29.26523033777873,28.948051042820456,29.582409632737
+E9,queda,falha,janela_vulnerabilidade_observada_s,3,9.700572570164999,9.136390065192225,10.264755075137773
 E9,queda,falha,primeira_copia_s,3,9.792087634404501,9.49125910171982,10.092916167089182
 E9,queda,falha,replicas_minimas,3,2,2.0,2.0
 E9,queda,falha,restauracao_s,3,9.978503624598185,9.432220871231939,10.52478637796443
-E9,queda,falha,vazao_recuperacao_MB_s,3,3.909683738169945,3.6929036145802554,4.1264638617596345
+E9,queda,falha,vazao_recuperacao_MB_s,3,0.20049660195743307,0.18937967254257723,0.21161353137228892
 E9,queda,get,disponibilidade_pct,3,100.0,100.0,100.0
 E9,queda,get,latencia_ms,3,33.15856753092593,28.21825315698229,38.09888190486957
 E9,queda,get,operacoes_s,3,5.905235528158388,5.754804092985607,6.05566696333117
