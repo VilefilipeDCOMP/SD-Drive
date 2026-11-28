@@ -81,7 +81,7 @@ Novembro de 2026\par}
 
 \section*{Introdução}
 
-O SD-Drive divide arquivos em blocos e mantém réplicas em diferentes nós. O central coordena a alocação e a consulta das réplicas, enquanto os clientes transferem os blocos diretamente aos nós de armazenamento. Esta avaliação verifica a integridade dos dados, a disponibilidade sob falha e a variação de desempenho com a escala. Os experimentos E1 a E9 seguem o enunciado da disciplina \cite{enunciado}.
+O SD-Drive divide arquivos em blocos e mantém réplicas em diferentes nós. O central coordena a alocação e a consulta das réplicas, enquanto os clientes transferem os blocos diretamente aos nós de armazenamento. Esta avaliação verifica a integridade dos dados, a disponibilidade sob falha e a variação de desempenho com a escala. Os experimentos E1 a E9 seguem o enunciado da disciplina.
 
 \section{Ambiente e versão}
 
@@ -647,30 +647,10 @@ Em E9, as rodadas com IDs fora do formato previsto confirmaram \textbf{0/53 escr
 
 Em E1, os nós adicionais ficaram sem tráfego de dados e a expansão até doze nós ficou sem ganho de vazão demonstrado. Os testes confirmaram a correção do drain, concluíram a faixa de mil arquivos em E4 e recuperaram 1 GB em E7. Os pilotos posteriores reduziram o tempo de semeadura e aumentaram o volume copiado dentro da janela, com recuperação e inserção ainda incompletas nas faixas de 5 GB e 10 mil arquivos, respectivamente.
 
-\section{Anexos}
-
-O pacote de entrega reúne este PDF e as pastas de evidências. Extraia o pacote preservando a estrutura para que os caminhos relativos apontem para os anexos.
-
 \begingroup
 \small
-\begin{itemize}
-\setlength{\itemsep}{0pt}
-\setlength{\parsep}{0pt}
-\item \href{../../README.md}{Guia de execução, comandos e formato dos dados}
-\item \href{../MATRIZ.md}{Matriz de rastreabilidade} e \href{../CHECKLIST.md}{checklist do enunciado}
-\item \href{run:../evidencias/}{Dados brutos e logs da campanha}
-\item \href{evidencias-reteste-host.zip}{Dados brutos do reteste exploratório}
-\item \href{evidencias-e9-uuid.zip}{Dados brutos de E9 com UUIDs fixos}
-\item \href{run:SHA256SUMS}{Integridade dos anexos}
-\item \href{../rodar.sh}{Scripts de execução}, \href{../experimentos.py}{cenários} e \href{../analise.py}{gerador dos resultados}
-\end{itemize}
-
 \renewcommand{\refname}{Bibliografia}
 \begin{thebibliography}{9}
-\bibitem{enunciado}
-UNIVERSIDADE FEDERAL DE SERGIPE. \textbf{DComp Drive}. Enunciado da atividade
-de Sistemas Distribuídos (COMP0470), Parte 2. São Cristóvão, 2026.
-
 \bibitem{repositorio}
 EQUIPE SD-DRIVE. \href{https://github.com/VilefilipeDCOMP/SD-Drive}{\textbf{SD-Drive}}.
 Código-fonte e evidências de avaliação.

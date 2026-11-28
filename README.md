@@ -200,7 +200,7 @@ SD-Drive/
 
 ## Avaliação da Parte 2
 
-A campanha principal usa a tag `parte2-inicial` (`5dd9485`) e os retestes da correção de drain usam `parte2-avaliada` (`675c433`). Consulte o [relatório em PDF](avaliacao/relatorio/RELATORIO.pdf), o [fonte LaTeX](avaliacao/relatorio/latex/RELATORIO.tex) e o [Markdown da campanha](avaliacao/relatorio/RELATORIO.md). Os anexos complementares ficam na pasta `avaliacao/`: [matriz](avaliacao/MATRIZ.md), [checklist](avaliacao/CHECKLIST.md), [acompanhamento](avaliacao/ACOMPANHAMENTO.md) e [incidentes](avaliacao/INCIDENTES.md).
+A campanha principal usa a tag `parte2-inicial` (`5dd9485`) e os retestes da correção de drain usam `parte2-avaliada` (`675c433`). Consulte o [relatório em PDF](avaliacao/relatorio/RELATORIO.pdf) e o [fonte LaTeX](avaliacao/relatorio/latex/RELATORIO.tex). Os anexos complementares ficam na pasta `avaliacao/`: [matriz](avaliacao/MATRIZ.md), [acompanhamento](avaliacao/ACOMPANHAMENTO.md) e [incidentes](avaliacao/INCIDENTES.md).
 
 Os dados brutos e logs (`.jsonl` e `.log.gz`) ficam em `avaliacao/evidencias/`. Os retestes exploratórios em host ocioso e o diagnóstico de E9 com UUIDs fixos ficam separados em `avaliacao/relatorio/evidencias-reteste-host.zip` e `avaliacao/relatorio/evidencias-e9-uuid.zip`.
 
