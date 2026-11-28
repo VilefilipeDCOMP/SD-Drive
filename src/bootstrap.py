@@ -175,7 +175,7 @@ class _StubMetadataPort:
     def mark_replica_invalid(self, block_id: str, node_id: str):
         pass
 
-    def register_recovered_replica(self, block_id: str, receipt):
+    def register_recovered_replica(self, block_id: str, receipt, replaced_node_id: str | None = None):
         pass
 
     def list_blocks_on_node(self, node_id: str):

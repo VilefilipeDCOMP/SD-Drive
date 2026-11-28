@@ -1,0 +1,8 @@
+{
+  "id": "F13-disco",
+  "estado": "passou",
+  "observado": {
+    "erro_io": "INTERNAL",
+    "sha256_preexistente": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "F13-stream",
+  "estado": "passou",
+  "observado": {
+    "recebimento": "UNAVAILABLE",
+    "consulta": "NOT_FOUND",
+    "hash_arquivo_intacto": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+    "bloco": "7a85b5aa-e1bf-4b8c-b7ef-a2e82733b7bc"
+  }
+}

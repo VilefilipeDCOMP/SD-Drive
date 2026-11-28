@@ -1,0 +1,10 @@
+{
+  "campanha": {
+    "tag": "parte2-inicial",
+    "commit": "5dd9485efc67a526e5a9291cf9515d8417266183"
+  },
+  "retestes-da-correcao": {
+    "tag": "parte2-avaliada",
+    "commit": "675c433ca4fa51ad608f8a0fd3012ed530cc4f86"
+  }
+}

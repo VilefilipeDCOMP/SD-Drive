@@ -1,0 +1,8 @@
+{
+  "estado": "parcial",
+  "completo": false,
+  "volume_pedido": 5000000000,
+  "volume_inserido": 4875000000,
+  "erro": "Semeadura rejeitada",
+  "tempo_semeadura_s": 73.3236719580018
+}

@@ -1,0 +1,15 @@
+{
+  "experimento": "E2",
+  "nivel": "clientes-16",
+  "rodada": 3,
+  "semente": 2414,
+  "tamanho_bytes": 10000000,
+  "n": 3,
+  "w": 3,
+  "clientes": 16,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 5232918528,
+  "pico_disco_projetado_bytes": 9170000000,
+  "sha256": "24f4606eaca847b763ce1d02c83d590a80f1102a8cee481dbabbc2dddb93f484"
+}

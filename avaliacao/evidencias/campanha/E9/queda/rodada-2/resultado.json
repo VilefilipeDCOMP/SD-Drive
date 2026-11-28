@@ -1,0 +1,14 @@
+{
+  "estado": "completo",
+  "inicio_ns": 12796464309833,
+  "fim_ns": 12830773020694,
+  "bytes_admitidos": 221000000,
+  "orcamento_bytes": 3000000000,
+  "limitado": false,
+  "minimo": 2,
+  "primeiro_deficit_s": 0.004979034998541465,
+  "primeiro_dead_s": 29.8831885769996,
+  "restaurado_s": 9.836908006998783,
+  "completo": true,
+  "escritas_confirmadas": 203
+}

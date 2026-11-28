@@ -1,0 +1,5 @@
+{
+  "id": "F03-disco",
+  "estado": "passou",
+  "observado": "InsufficientNodesError: Não há nós suficientes elegíveis para atender o fator de replicação (exclusões acumuladas: []). Condição prévia não atendida: Sem N destinos distintos com capacidade suficiente."
+}

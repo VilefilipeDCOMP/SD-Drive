@@ -1,0 +1,73 @@
+{
+  "id": "F11-F12",
+  "estado": "passou",
+  "observado": {
+    "nodes": [
+      {
+        "node": {
+          "node_id": "no-03",
+          "machine_id": "maquina-3",
+          "disk_id": "disco-3",
+          "grpc_target": "storage-3:50052"
+        },
+        "state": "NODE_ALIVE",
+        "total_bytes": "10737418240",
+        "available_bytes": "10737418240",
+        "used_bytes": "0"
+      },
+      {
+        "node": {
+          "node_id": "no-04",
+          "machine_id": "maquina-4",
+          "disk_id": "disco-4",
+          "grpc_target": "storage-4:50052"
+        },
+        "state": "NODE_ALIVE",
+        "total_bytes": "10737418240",
+        "available_bytes": "10737418240",
+        "used_bytes": "0"
+      },
+      {
+        "node": {
+          "node_id": "no-02",
+          "machine_id": "maquina-2",
+          "disk_id": "disco-2",
+          "grpc_target": "storage-2:50052"
+        },
+        "state": "NODE_ALIVE",
+        "total_bytes": "10737418240",
+        "available_bytes": "10737418240",
+        "used_bytes": "0"
+      },
+      {
+        "node": {
+          "node_id": "no-05",
+          "machine_id": "maquina-5",
+          "disk_id": "disco-5",
+          "grpc_target": "storage-5:50052"
+        },
+        "state": "NODE_ALIVE",
+        "total_bytes": "10737418240",
+        "available_bytes": "10737418240",
+        "used_bytes": "0"
+      },
+      {
+        "node": {
+          "node_id": "no-01",
+          "machine_id": "maquina-1",
+          "disk_id": "disco-1",
+          "grpc_target": "storage-1:50052"
+        },
+        "state": "NODE_ALIVE",
+        "total_bytes": "10737418240",
+        "available_bytes": "10737418240",
+        "used_bytes": "0"
+      }
+    ],
+    "healthy_files": "1",
+    "under_replicated_files": "0",
+    "recovering_files": "0",
+    "unavailable_files": "0",
+    "running_recovery_jobs": "0"
+  }
+}

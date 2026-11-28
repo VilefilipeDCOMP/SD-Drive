@@ -1,0 +1,9 @@
+{
+  "id": "F04-hash",
+  "estado": "passou",
+  "observado": {
+    "escrita": "DATA_LOSS",
+    "leitura": "NOT_FOUND",
+    "bloco": "b653cbc3-7529-4f14-9757-612665db8931"
+  }
+}

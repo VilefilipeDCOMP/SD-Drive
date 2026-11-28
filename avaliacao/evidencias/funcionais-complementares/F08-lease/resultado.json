@@ -1,0 +1,9 @@
+{
+  "id": "F08-lease",
+  "estado": "passou",
+  "observado": {
+    "upload_expirado": "485eaa72-06ab-4a92-be48-97ce1ce29656",
+    "upload_novo": "2770dd5a-0d80-4ccd-ada2-7e2ace171bb2",
+    "commit_antigo": "ABORTED"
+  }
+}

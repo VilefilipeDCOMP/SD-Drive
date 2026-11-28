@@ -1,0 +1,72 @@
+{"unix_ns": 1795632932711650999, "monotonico_ns": 12882342945254, "evento": "falha_injetada", "servico": "storage-1", "tipo": "queda"}
+{"unix_ns": 1795632932989844292, "monotonico_ns": 12882621138592, "evento": "falha_confirmada", "servico": "storage-1", "tipo": "queda"}
+{"unix_ns": 1795632932998041823, "monotonico_ns": 12882629335972, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632933408556944, "monotonico_ns": 12883039851282, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632933818180489, "monotonico_ns": 12883449475071, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632934226821075, "monotonico_ns": 12883858115225, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632934635544766, "monotonico_ns": 12884266839014, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632935044247454, "monotonico_ns": 12884675541616, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632935453542805, "monotonico_ns": 12885084837003, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632935862129110, "monotonico_ns": 12885493423282, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632936270490370, "monotonico_ns": 12885901784503, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632936679267012, "monotonico_ns": 12886310561266, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632937088161984, "monotonico_ns": 12886719456203, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632937501337638, "monotonico_ns": 12887132631945, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632937910792004, "monotonico_ns": 12887542086443, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632938319321590, "monotonico_ns": 12887950615739, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632938728182376, "monotonico_ns": 12888359476478, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632939136895264, "monotonico_ns": 12888768189440, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632939547893785, "monotonico_ns": 12889179188079, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632939959311616, "monotonico_ns": 12889590605907, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632940368497451, "monotonico_ns": 12889999791536, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632940778108547, "monotonico_ns": 12890409402615, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632941186950571, "monotonico_ns": 12890818244869, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632941596030637, "monotonico_ns": 12891227324805, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632942004981937, "monotonico_ns": 12891636276109, "evento": "estado_replicas", "minimo": 2, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 1, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632942432841059, "monotonico_ns": 12892064135372, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632942436415359, "monotonico_ns": 12892067709561, "evento": "restaurado", "minimo": 3}
+{"unix_ns": 1795632942847607021, "monotonico_ns": 12892478901584, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632943259972246, "monotonico_ns": 12892891266585, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632943672601876, "monotonico_ns": 12893303896380, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632944090562612, "monotonico_ns": 12893721856858, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632944518286480, "monotonico_ns": 12894149580739, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632944941099301, "monotonico_ns": 12894572393440, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632945355231392, "monotonico_ns": 12894986525703, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632945768946650, "monotonico_ns": 12895400240851, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632946183612057, "monotonico_ns": 12895814906224, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632946599346518, "monotonico_ns": 12896230640769, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632947016354769, "monotonico_ns": 12896647649000, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632947501068333, "monotonico_ns": 12897132362704, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 2}
+{"unix_ns": 1795632947920275532, "monotonico_ns": 12897551569739, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632948339933119, "monotonico_ns": 12897971227418, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632948760899849, "monotonico_ns": 12898392194002, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632949182808218, "monotonico_ns": 12898814102582, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632949605387364, "monotonico_ns": 12899236681776, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632950029426059, "monotonico_ns": 12899660720318, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632950454411346, "monotonico_ns": 12900085705566, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632950886783243, "monotonico_ns": 12900518077293, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632951331350331, "monotonico_ns": 12900962644637, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632951790039104, "monotonico_ns": 12901421333496, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632952255852194, "monotonico_ns": 12901887146633, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632952763456839, "monotonico_ns": 12902394751330, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632953213256538, "monotonico_ns": 12902844550684, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632953652251204, "monotonico_ns": 12903283545485, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632954084915289, "monotonico_ns": 12903716209823, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632954520555237, "monotonico_ns": 12904151849560, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632954969541824, "monotonico_ns": 12904600836062, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632955427356647, "monotonico_ns": 12905058651285, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632955880863172, "monotonico_ns": 12905512157443, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632956337784977, "monotonico_ns": 12905969079344, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632956795791314, "monotonico_ns": 12906427085822, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632957243823123, "monotonico_ns": 12906875117346, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632957888476090, "monotonico_ns": 12907519770576, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 2}
+{"unix_ns": 1795632958510374208, "monotonico_ns": 12908141668580, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 1}
+{"unix_ns": 1795632959161855967, "monotonico_ns": 12908793150279, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632959798938351, "monotonico_ns": 12909430232752, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632960418890463, "monotonico_ns": 12910050184839, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632961081143862, "monotonico_ns": 12910712438171, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632961723237807, "monotonico_ns": 12911354532089, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 2, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632962282574524, "monotonico_ns": 12911913868693, "evento": "nodes_dead", "nos": ["no-01"]}
+{"unix_ns": 1795632962387348123, "monotonico_ns": 12912018642319, "evento": "estado_replicas", "minimo": 3, "estados": {"no-02": 1, "no-04": 1, "no-03": 1, "no-01": 3, "no-05": 1}, "jobs": 0}
+{"unix_ns": 1795632962387401048, "monotonico_ns": 12912018695050, "evento": "resumo_recuperacao", "minimo": 2, "primeiro_deficit_s": 0.005030607000662712, "primeiro_dead_s": 29.292637973001547, "restaurado_s": 9.435243798001466}
+{"unix_ns": 1795632964434793998, "monotonico_ns": 12914066087992, "evento": "janela_medida", "inicio_ns": 12880338460493, "fim_ns": 12914066053454, "escritas_confirmadas": 198, "limite_bytes": 3000000000, "admitidos_bytes": 216000000, "alvo_s": 6}

@@ -1,0 +1,11 @@
+{
+  "id": "F09",
+  "estado": "passou",
+  "observado": {
+    "hash_claro": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+    "hash_armazenado": "3d57baea02e4d53b229e44ea3a9787d317d9ed63b37b3de0512d87e96f148a5c",
+    "tamanho_armazenado": 60016,
+    "chave_ausente": "DownloadError: Impossível recuperar o bloco c92a436a-84a3-4f1f-add4-df756bc6669b (índice 0) de nenhuma réplica disponível.",
+    "chave_incorreta": "DownloadError: Impossível recuperar o bloco c92a436a-84a3-4f1f-add4-df756bc6669b (índice 0) de nenhuma réplica disponível."
+  }
+}

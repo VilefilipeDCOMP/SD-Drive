@@ -1,0 +1,16 @@
+{
+  "experimento": "E7",
+  "nivel": "nos-8",
+  "rodada": 3,
+  "semente": 2414,
+  "tamanho_bytes": 125000000,
+  "n": 3,
+  "w": 3,
+  "clientes": 1,
+  "nos": 8,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 4416626688,
+  "pico_disco_projetado_bytes": 4250000000,
+  "volume": 1000000000,
+  "sha256": "a91275fa1b21d32641d6cbf8bf37e35af1601381910013f604cf8abc9c300515"
+}

@@ -1,0 +1,16 @@
+{
+  "experimento": "E6",
+  "nivel": "leitura-servidor-off",
+  "rodada": 2,
+  "semente": 2413,
+  "tamanho_bytes": 10000000,
+  "n": 3,
+  "w": 3,
+  "clientes": 1,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 7825121280,
+  "pico_disco_projetado_bytes": 9020000000,
+  "verificar_leitura": false,
+  "sha256": "9a002cb0aac008d5719a632c9a1fb903ac43aaa1f7442e10cc31a8296765919f"
+}

@@ -1,0 +1,4 @@
+{"unix_ns": 1795636468797133192, "monotonico_ns": 16418428427715, "evento": "drain_solicitado", "node_id": "no-01", "job": "5b3ec02c-1492-49db-985a-af0ad915b924"}
+{"unix_ns": 1795636526144505773, "monotonico_ns": 16475775800677, "evento": "drain_limpeza_confirmada", "node_id": "no-01", "bloco": "3b729db5-8474-4938-8764-f77b9af0ce11"}
+{"unix_ns": 1795636526144590891, "monotonico_ns": 16475775884948, "evento": "falha_injetada", "servico": "storage-1", "tipo": "queda"}
+{"unix_ns": 1795636526413648053, "monotonico_ns": 16476044942551, "evento": "falha_confirmada", "servico": "storage-1", "tipo": "queda"}

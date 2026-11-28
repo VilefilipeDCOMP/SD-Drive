@@ -1,0 +1,17 @@
+{
+  "estado": "completo",
+  "inicio_ns": 14586021143588,
+  "fim_ns": 14716992677612,
+  "bytes_admitidos": 130000000,
+  "orcamento_bytes": 400000000,
+  "limitado": false,
+  "completo": true,
+  "volume_pedido": 1000000000,
+  "bytes_no_alvo": 1000000000,
+  "recuperacao": {
+    "minimo": 2,
+    "primeiro_deficit_s": 0.02217199000006076,
+    "primeiro_dead_s": 31.125903250000192,
+    "restaurado_s": 125.64772105299926
+  }
+}

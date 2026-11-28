@@ -1,0 +1,16 @@
+{
+  "experimento": "E3",
+  "nivel": "bytes-1000",
+  "rodada": 3,
+  "semente": 2414,
+  "tamanho_bytes": 1000,
+  "n": 3,
+  "w": 3,
+  "clientes": 1,
+  "nos": 5,
+  "janela_s": 6,
+  "memoria_disponivel_bytes": 4376571904,
+  "pico_disco_projetado_bytes": 9000002000,
+  "bytes": 1000,
+  "sha256": "57e3f3a266d172d575109893541678cd01aac74102aa74bedaeafb0cdd21cc50"
+}

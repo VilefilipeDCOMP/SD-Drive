@@ -1,0 +1,6 @@
+{"operacao": "put", "cliente": 0, "fase": "medicao", "inicio_ns": 15199698766229, "unix_ns": 1795635250067473066, "fim_ns": 15212785411251, "bytes": 1000000000, "caminho": "/amostra-0", "sucesso": true, "erro": null}
+{"operacao": "get", "cliente": 0, "fase": "medicao", "inicio_ns": 15212786135669, "unix_ns": 1795635263154842346, "fim_ns": 15223657211892, "bytes": 1000000000, "caminho": "/amostra-0", "sucesso": true, "erro": null}
+{"operacao": "put", "cliente": 0, "fase": "medicao", "inicio_ns": 15226265741838, "unix_ns": 1795635276634449906, "fim_ns": 15241915161786, "bytes": 1000000000, "caminho": "/amostra-1", "sucesso": true, "erro": null}
+{"operacao": "get", "cliente": 0, "fase": "medicao", "inicio_ns": 15241915937555, "unix_ns": 1795635292284644449, "fim_ns": 15256787199067, "bytes": 1000000000, "caminho": "/amostra-1", "sucesso": true, "erro": null}
+{"operacao": "put", "cliente": 0, "fase": "medicao", "inicio_ns": 15259236332272, "unix_ns": 1795635309605040888, "fim_ns": 15272310733415, "bytes": 1000000000, "caminho": "/amostra-2", "sucesso": true, "erro": null}
+{"operacao": "get", "cliente": 0, "fase": "medicao", "inicio_ns": 15272310919467, "unix_ns": 1795635322679626196, "fim_ns": 15283706261446, "bytes": 1000000000, "caminho": "/amostra-2", "sucesso": true, "erro": null}

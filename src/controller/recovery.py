@@ -3,7 +3,7 @@ from __future__ import annotations
 import threading
 import time
 import uuid
-from concurrent.futures import ThreadPoolExecutor, Future
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -63,6 +63,7 @@ class RecoveryManager:
             thread_name_prefix="recovery",
         )
         self._active_jobs: dict[str, RecoveryJob] = {}
+        self._draining_jobs: dict[str, str] = {}
         self._jobs_lock = threading.Lock()
 
         self._in_flight_blocks: set[str] = set()
@@ -134,7 +135,11 @@ class RecoveryManager:
         self._executor.submit(self._recover_single_block, block_id)
 
     def drain_node(self, node_id: str) -> str:
-        drain_job_id = str(uuid.uuid4())
+        with self._jobs_lock:
+            if node_id in self._draining_jobs:
+                return self._draining_jobs[node_id]
+            drain_job_id = str(uuid.uuid4())
+            self._draining_jobs[node_id] = drain_job_id
         logger.info(
             "Iniciando drain do nó",
             extra={
@@ -158,35 +163,13 @@ class RecoveryManager:
                     "block_count": len(blocks),
                 },
             )
-            futures: list[Future] = []
-            for block_info in blocks:
-                fut = self._executor.submit(
-                    self._recover_single_block,
-                    block_info["block_id"],
-                    exclude_node_ids={node_id},
-                )
-                futures.append(fut)
+            errors = sum(not self._recover_single_block(block["block_id"], replaced_node_id=node_id) for block in blocks)
 
-            errors = 0
-            for fut in futures:
-                try:
-                    fut.result(timeout=self._grpc_timeout * 2)
-                except Exception as exc:
-                    errors += 1
-                    logger.error(
-                        "Erro durante drain de bloco",
-                        extra={
-                            "event": "drain.block_error",
-                            "node_id": node_id,
-                            "job_id": drain_job_id,
-                            "error": str(exc),
-                        },
-                    )
-
-            logger.info(
-                "Drain concluído",
+            log_result = logger.warning if errors else logger.info
+            log_result(
+                "Drain incompleto" if errors else "Drain concluído",
                 extra={
-                    "event": "drain.completed",
+                    "event": "drain.failed" if errors else "drain.completed",
                     "node_id": node_id,
                     "job_id": drain_job_id,
                     "total_blocks": len(blocks),
@@ -203,6 +186,9 @@ class RecoveryManager:
                     "error": str(exc),
                 },
             )
+        finally:
+            with self._jobs_lock:
+                self._draining_jobs.pop(node_id, None)
 
     def _recovery_loop(self) -> None:
         while self._running:
@@ -256,8 +242,8 @@ class RecoveryManager:
     def _recover_single_block(
         self,
         block_id: str,
-        exclude_node_ids: Optional[set[str]] = None,
-    ) -> None:
+        replaced_node_id: Optional[str] = None,
+    ) -> bool | None:
         with self._jobs_lock:
             if block_id in self._in_flight_blocks:
                 return
@@ -280,18 +266,17 @@ class RecoveryManager:
                 )
                 return
 
-            record = next(
-                (record for record in self._meta.list_under_replicated_blocks() if record["block_id"] == block_id),
-                None,
-            )
+            records = (self._meta.list_blocks_on_node(replaced_node_id) if replaced_node_id
+                       else self._meta.list_under_replicated_blocks())
+            record = next((record for record in records if record["block_id"] == block_id), None)
             if record is None:
-                return
+                return bool(replaced_node_id)
 
             source = sources[0]
 
-            excluded = {source.node_id} | (exclude_node_ids or set())
-            current_nodes = {s.node_id for s in sources}
-            excluded |= current_nodes
+            excluded = {node.node_id for node in sources}
+            if replaced_node_id:
+                excluded.add(replaced_node_id)
 
             destination = self._meta.select_destination(block_id, excluded)
             if destination is None:
@@ -342,7 +327,10 @@ class RecoveryManager:
                 storage_sha256=record["manifest"].storage_sha256,
             )
 
-            self._meta.register_recovered_replica(block_id, receipt)
+            if replaced_node_id:
+                self._meta.register_recovered_replica(block_id, receipt, replaced_node_id)
+            else:
+                self._meta.register_recovered_replica(block_id, receipt)
 
             job.completed_at = time.time()
             job.success = True
@@ -357,6 +345,7 @@ class RecoveryManager:
                     "duration_ms": int((job.completed_at - job.started_at) * 1000),
                 },
             )
+            return True
 
         except Exception as exc:
             error = str(exc) or type(exc).__name__

@@ -1,0 +1,23 @@
+{
+  "id": "F10",
+  "estado": "passou",
+  "observado": {
+    "erro_durante_queda": "UNAVAILABLE",
+    "sha256": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+    "versao": {
+      "file_id": "cd1cf2a9-8961-4cc9-951e-46a28bc881be",
+      "path": "/persistido/arquivo",
+      "version": "1",
+      "plaintext_size_bytes": "60000",
+      "plaintext_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+      "encryption": "ENCRYPTION_NONE",
+      "state": "FILE_COMMITTED",
+      "replication_state": "REPLICATION_UNAVAILABLE",
+      "desired_replica_count": 3,
+      "created_at_unix_ms": "1795632620439",
+      "updated_at_unix_ms": "1795632620439"
+    },
+    "porta_antes": "127.0.0.1:33072",
+    "porta_depois": "127.0.0.1:33081"
+  }
+}

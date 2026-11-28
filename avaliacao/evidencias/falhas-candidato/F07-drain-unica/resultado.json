@@ -1,0 +1,46 @@
+{
+  "id": "F07-drain-unica",
+  "estado": "passou",
+  "observado": {
+    "job": "5b3ec02c-1492-49db-985a-af0ad915b924",
+    "hash": "993cbcd5f3690211ea441478ff80891b721dd6e710ed28608b95028face6b3c7",
+    "replicas": {
+      "file": {
+        "file_id": "5410abaf-3c07-4266-a419-98ca7bf42577",
+        "path": "/arquivo",
+        "version": "1",
+        "plaintext_size_bytes": "60000",
+        "plaintext_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+        "encryption": "ENCRYPTION_NONE",
+        "state": "FILE_COMMITTED",
+        "replication_state": "REPLICATION_HEALTHY",
+        "desired_replica_count": 1,
+        "created_at_unix_ms": "1795636468789",
+        "updated_at_unix_ms": "1795636468789"
+      },
+      "chunks": [
+        {
+          "manifest": {
+            "block_id": "3b729db5-8474-4938-8764-f77b9af0ce11",
+            "stored_size_bytes": "60000",
+            "storage_sha256": "mTy81fNpAhHqRBR4/4CJG3Id1ucQ7Shgi5UCj6zms8c=",
+            "index": 0,
+            "nonce": ""
+          },
+          "replicas": [
+            {
+              "node": {
+                "node_id": "no-02",
+                "machine_id": "maquina-2",
+                "disk_id": "disco-2",
+                "grpc_target": "storage-2:50052"
+              },
+              "healthy": true
+            }
+          ]
+        }
+      ],
+      "is_directory": false
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "F08-quorum",
+  "estado": "passou",
+  "observado": {
+    "alocacao": {
+      "upload_id": "63f3e118-f71b-4c7b-9bfc-5275659a9b56",
+      "file_id": "527b191c-5561-4623-ba81-791848948e5f",
+      "version": "1",
+      "replication_factor": 3,
+      "write_quorum": 1,
+      "chunks": [
+        {
+          "block_id": "43fd1606-08da-4213-b24f-957202800e52",
+          "targets": [
+            {
+              "node_id": "no-01",
+              "machine_id": "maquina-1",
+              "disk_id": "disco-1",
+              "grpc_target": "storage-1:50052"
+            },
+            {
+              "node_id": "no-02",
+              "machine_id": "maquina-2",
+              "disk_id": "disco-2",
+              "grpc_target": "storage-2:50052"
+            },
+            {
+              "node_id": "no-03",
+              "machine_id": "maquina-3",
+              "disk_id": "disco-3",
+              "grpc_target": "storage-3:50052"
+            }
+          ],
+          "index": 0
+        }
+      ],
+      "lease_expires_at_unix_ms": "1795633514897"
+    },
+    "versao": {
+      "file_id": "527b191c-5561-4623-ba81-791848948e5f",
+      "path": "/quorum",
+      "version": "1",
+      "plaintext_size_bytes": "24576",
+      "plaintext_sha256": "D0V88I5EthRdG79p5raodNAwF57ZZ7Yw5BovQirn60E=",
+      "encryption": "ENCRYPTION_NONE",
+      "state": "FILE_COMMITTED",
+      "replication_state": "REPLICATION_UNDER_REPLICATED",
+      "desired_replica_count": 3,
+      "created_at_unix_ms": "1795632614906",
+      "updated_at_unix_ms": "1795632614906"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "F07-drain",
+  "estado": "falhou",
+  "categoria": "produto",
+  "observado": "TimeoutError: Condição não confirmada em 25s"
+}

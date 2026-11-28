@@ -1,0 +1,10 @@
+{
+  "estado": "completo",
+  "inicio_ns": 14072885761666,
+  "fim_ns": 14079048924283,
+  "bytes_admitidos": 780000000,
+  "orcamento_bytes": 3000000000,
+  "limitado": false,
+  "completo": true,
+  "escritas_confirmadas": 78
+}

@@ -196,14 +196,8 @@ class ControlServicer:
                 return pb2.DrainNodeResponse()
             return {"job_id": ""}
 
-        if state == pb2.NODE_DRAINING:
-            context.set_code(grpc.StatusCode.FAILED_PRECONDITION)
-            context.set_details(f"Nó {node_id!r} já está em DRAINING.")
-            if _PROTO_AVAILABLE:
-                return pb2.DrainNodeResponse()
-            return {"job_id": ""}
-
-        self._registry.set_draining(node_id)
+        if state != pb2.NODE_DRAINING:
+            self._registry.set_draining(node_id)
 
         job_id = self._recovery.drain_node(node_id)
 
