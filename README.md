@@ -1,4 +1,4 @@
-# SD-Drive — Parte 1
+# SD-Drive — Partes 1 e 2
 
 Sistema de armazenamento distribuído com replicação, detecção de falhas e recuperação automática.
 
@@ -8,7 +8,8 @@ Sistema de armazenamento distribuído com replicação, detecção de falhas e r
 |---|---|
 | Docker Engine | 24+ |
 | Docker Compose | v2 |
-| Python | 3.11+ (apenas para testes e scripts locais) |
+| Python | 3.11+ (testes locais, execução e análise da Parte 2) |
+| LaTeX (`latexmk`) | Opcional, apenas para recompilar `RELATORIO.pdf` |
 
 ---
 
@@ -114,13 +115,13 @@ Os quatro cenários mínimos para verificar no cluster são:
 - **V3** — falha de nó e recuperação automática
 - **V4** — detecção de corrupção por scrubbing
 
-O script `scripts/verificar_parte1.py` ainda precisa usar os caminhos montados e identificar o nó que contém a réplica de teste.
+Na Parte 2, esses cenários são automatizados pelos executores `avaliacao/rodar.sh funcionais` e `avaliacao/rodar.sh falhas`.
 
 ---
 
 ## Testes e validação do contrato gRPC
 
-Para executar a suíte local no Bash, crie um ambiente virtual e gere os stubs:
+Para executar a suíte automatizada em um clone limpo no Bash, crie e ative um ambiente virtual, instale as dependências e gere os stubs Protobuf:
 
 ```bash
 python -m venv .venv
@@ -128,13 +129,19 @@ source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python scripts/gerar_proto.py
 python scripts/validar_proto.py
-PYTHONPATH=src:tests python -m pytest -q
+PYTHONPATH=src:tests:. python -m pytest -q
+```
+
+Para executar também a análise, os gráficos e os scripts auxiliares da Parte 2 no mesmo ambiente virtual, instale as dependências de avaliação (`matplotlib`, `scipy` e `markdown`):
+
+```bash
+python -m pip install -r avaliacao/requirements.txt
 ```
 
 A suíte inclui testes que abrem sockets locais para gRPC e HTTP. Para executar apenas os testes de configuração e logging:
 
 ```bash
-python -m pytest -q tests/test_config.py tests/test_logging.py
+PYTHONPATH=src:tests python -m pytest -q tests/test_config.py tests/test_logging.py
 ```
 
 ---
@@ -174,22 +181,43 @@ SD-Drive/
 │   ├── storage/            # StorageService + scrubber + corrupt_tool (pessoa 2)
 │   ├── client/             # CLI + chunker + criptografia AES-256-GCM (pessoa 4)
 │   └── observability/      # status CLI + métricas (pessoa 5)
-├── tests/                  # testes unitários e de integração
+├── tests/                  # testes unitários, integração e avaliação
 ├── scripts/
 │   ├── gerar_proto.py      # compila stubs gRPC
-│   ├── validar_proto.py    # valida serviços e assinaturas
-│   └── verificar_parte1.py # verificador experimental
+│   └── validar_proto.py    # valida serviços e assinaturas
+├── avaliacao/              # suíte experimental, evidências e relatório (Parte 2)
+│   ├── rodar.sh            # ponto de entrada de testes e experimentos
+│   ├── analise.py          # cálculo estatístico, gráficos, CSVs e validação
+│   ├── requirements.txt    # dependências da avaliação (matplotlib, scipy, markdown)
+│   ├── evidencias/         # dados brutos, logs e metadados das execuções
+│   └── relatorio/          # RELATORIO.pdf, fonte LaTeX, CSVs, ZIPs e SHA256SUMS
 ├── Dockerfile
 ├── docker-compose.yml
 ├── config.example.yaml
-└── requirements.txt
+├── requirements.txt
+└── requirements-dev.txt
 ```
 
 ## Avaliação da Parte 2
 
-A campanha de desempenho usa a tag `parte2-inicial`. Os retestes da correção de drain usam o código da tag `parte2-avaliada`. O [relatório de testes](avaliacao/relatorio/RELATORIO.md) reúne resultados, gráficos e links para os dados brutos. A [matriz](avaliacao/MATRIZ.md) liga cada requisito à sua evidência. O [acompanhamento](avaliacao/ACOMPANHAMENTO.md) registra o andamento e os retestes.
+A campanha principal usa a tag `parte2-inicial` (`5dd9485`) e os retestes da correção de drain usam `parte2-avaliada` (`675c433`). Consulte o [relatório em PDF](avaliacao/relatorio/RELATORIO.pdf), o [fonte LaTeX](avaliacao/relatorio/latex/RELATORIO.tex) e o [Markdown da campanha](avaliacao/relatorio/RELATORIO.md). Os anexos complementares ficam na pasta `avaliacao/`: [matriz](avaliacao/MATRIZ.md), [checklist](avaliacao/CHECKLIST.md), [acompanhamento](avaliacao/ACOMPANHAMENTO.md) e [incidentes](avaliacao/INCIDENTES.md).
 
-Os scripts usam Docker Compose, Python com as dependências de `requirements-dev.txt` e a imagem local `dcomp-drive:dev`. Se a imagem estiver ausente, gere-a com `docker build -t dcomp-drive:dev .`. Os contêineres carregam o código avaliado por montagem somente leitura. O Compose de cada rodada usa uma sub-rede, volumes e portas locais próprios. O script preserva os recursos de outros projetos.
+Os dados brutos e logs (`.jsonl` e `.log.gz`) ficam em `avaliacao/evidencias/`. Os retestes exploratórios em host ocioso e o diagnóstico de E9 com UUIDs fixos ficam separados em `avaliacao/relatorio/evidencias-reteste-host.zip` e `avaliacao/relatorio/evidencias-e9-uuid.zip`.
+
+### Preparar o ambiente
+
+Crie o `.venv`, instale as dependências de análise (`matplotlib`, `scipy`, `markdown`) e gere a imagem Docker:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r avaliacao/requirements.txt
+docker build -t dcomp-drive:dev .
+```
+
+### Rodar os testes e experimentos
+
+Os scripts sobem projetos Docker Compose isolados e montam o código em modo somente leitura:
 
 ```bash
 bash avaliacao/rodar.sh preparar --saida avaliacao/evidencias/meu-pre-teste
@@ -198,13 +226,23 @@ bash avaliacao/rodar.sh falhas --saida avaliacao/evidencias/minhas-falhas
 bash avaliacao/rodar.sh experimentos --saida avaliacao/evidencias/minha-campanha --grupos E1 E2 --repeticoes 3 --segundos 6
 ```
 
-Use `--grupos E1:nos-3` para selecionar um nível. Informe um diretório distinto para um piloto, por exemplo `avaliacao/evidencias/piloto`. Mantenha a mesma duração e a mesma versão ao completar uma série. O executor preserva rodadas já registradas e roda as pendentes em ordem. Use `SD_PARTE2_PYTHON` para indicar outra instalação Python com as dependências e `SD_PARTE2_FONTE` para apontar para uma cópia da tag extraída com `git archive`.
+Use `--grupos E1:nos-3` para rodar só um nível, `SD_PARTE2_PYTHON` para outro Python e `SD_PARTE2_FONTE` para testar outra revisão extraída com `git archive`. Para reproduzir o diagnóstico de E9 com UUIDs fixos:
 
-Instale Matplotlib no Python usado para a análise. Em seguida, gere e confira o relatório.
+```bash
+SD_PARTE2_UUID_FIXOS=1 bash avaliacao/rodar.sh experimentos --saida avaliacao/evidencias/meu-e9-uuid --grupos E9:queda --repeticoes 1 --segundos 6
+```
+
+### Gerar tabelas, gráficos e PDF
 
 ```bash
 python avaliacao/analise.py analisar avaliacao/evidencias
 python avaliacao/analise.py validar avaliacao/evidencias
 ```
 
-Consulte o [registro de incidentes](avaliacao/INCIDENTES.md) para limites, desvios e correções. Os arquivos JSONL registram operações, recursos e eventos. Os logs dos componentes estão em gzip e podem ser lidos com `zcat`.
+Para recompilar o PDF a partir de `avaliacao/relatorio/latex/`:
+
+```bash
+cd avaliacao/relatorio/latex
+latexmk -pdf -outdir=.. RELATORIO.tex
+latexmk -c -outdir=.. RELATORIO.tex
+```
