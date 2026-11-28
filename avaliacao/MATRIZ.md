@@ -12,7 +12,7 @@
 | RF9 | F09, E6 | Arquivo cifrado no storage e saída íntegra apenas com a chave válida. |
 | RF10 | F10, E4 | Dados e versão após reinício com o mesmo volume. |
 | RF11 e RF12 | F11–F12 e logs de falha | Estado, capacidade, atividades de recuperação e eventos evidenciados. |
-| Tolerância a falhas | F05, F10, F13-particao, F13-lento, F13-disco, F13-stream | Correção e disponibilidade sob falha, com limitações descritas. |
-| Desempenho e escala | E1–E9 | Resultados por configuração e repetição, dados brutos e incerteza. |
+| Tolerância a falhas | F05, F10, F13-particao, F13-lento, F13-disco, F13-stream, E9 | Continuidade de escrita em E9, na janela até a primeira cópia: 0/53 com IDs fora do contrato e 17/17 no diagnóstico com UUIDs. |
+| Desempenho e escala | E1–E9 | Resultados por configuração e repetição, dados brutos e incerteza. Em E1, o ganho de vazão até 12 nós ficou sem demonstração. |
 
 Consulte as tabelas geradas em `relatorio/funcionais-e-falhas.csv` e `relatorio/cobertura.csv` para obter o status e o diretório de cada execução.
